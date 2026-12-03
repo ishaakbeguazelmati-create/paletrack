@@ -25,7 +25,7 @@ En un almacén se pierden palets: se dejan en un hueco distinto al registrado, n
 | **Inventario cíclico** | Recuento por rack cada 30 días y exactitud de inventario (IRA). |
 | **Palets vacíos (envases)** | Tipos (EUR, americano, medio, plástico, CHEP, LPR, desechable), compras y coste medio, inspección y clasificación (A/B/C, reparar, desechar), reparaciones, cargos por palets no aptos y **cuenta de palets por empresa**. |
 | **Palets identificados** | Palets de plástico seguidos uno a uno con código GRAI y RFID: en almacén, con carga, en cliente, retorno vencido. |
-| **Usuarios** | Acceso con usuario y PIN, 5 roles con permisos. El operario solo ve la terminal de escaneo. Actividad y errores de lectura por usuario. |
+| **Usuarios y acceso** | Web de presentación con inicio de sesión (usuario y contraseña). El administrador crea las cuentas, elige rol, módulos permitidos y si cada persona entra al programa completo o directamente a la PDA. Cambio de contraseña obligatorio en el primer acceso. |
 | **Integración SGA** | Modo módulo o independiente, qué sistema manda en cada dato, eventos (webhooks), API REST, PDA y exportación/importación CSV. |
 
 ## Conceptos clave
@@ -39,7 +39,15 @@ En un almacén se pierden palets: se dejan en un hueco distinto al registrado, n
 La aplicación es un único archivo `index.html`, sin servidor ni instalación.
 
 1. Abre `index.html` en el navegador (o la versión publicada con GitHub Pages).
-2. Entra con cualquier usuario de ejemplo. **PIN: `1234`**.
+2. Inicia sesión con una cuenta de ejemplo:
+
+| Perfil | Usuario | Contraseña | Entra a |
+|---|---|---|---|
+| Administrador | `admin` | `Paletrack2026` | Programa completo (pide cambiar la contraseña) |
+| Jefa de almacén | `mruiz` | `1234` | Programa |
+| Recepción | `cmolina` | `1234` | Programa |
+| Control de stock | `aperez` | `1234` | Programa |
+| Operario | `jortega` | `1234` | PDA |
    - **Marta Ruiz** — Administradora (lo ve todo)
    - **Carlos Molina** — Recepción y expedición
    - **Andrés Pérez** — Control de stock
@@ -65,7 +73,7 @@ La aplicación es un único archivo `index.html`, sin servidor ni instalación.
 
 ## Limitaciones del prototipo
 
-- Los datos y los usuarios se guardan en el navegador de cada persona: no se comparten y los PIN no son seguros como en un sistema real.
+- Los datos y los usuarios se guardan en el navegador de cada persona: no se comparten entre dispositivos y las contraseñas, aunque no se guardan en claro, no tienen la seguridad de un sistema real con servidor.
 - La cámara se usa mediante foto (no vídeo en directo).
 - La integración con SGA, los lectores RFID y la impresión de etiquetas están simulados.
 
