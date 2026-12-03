@@ -25,6 +25,7 @@ En un almacén se pierden palets: se dejan en un hueco distinto al registrado, n
 | **Inventario cíclico** | Recuento por rack cada 30 días y exactitud de inventario (IRA). |
 | **Palets vacíos (envases)** | Tipos (EUR, americano, medio, plástico, CHEP, LPR, desechable), compras y coste medio, inspección y clasificación (A/B/C, reparar, desechar), reparaciones, cargos por palets no aptos y **cuenta de palets por empresa**. |
 | **Palets identificados** | Palets de plástico seguidos uno a uno con código GRAI y RFID: en almacén, con carga, en cliente, retorno vencido. |
+| **Tareas para la PDA** | La oficina decide qué ubicar, trasladar, verificar o revisar; el operario lo ejecuta en la PDA escaneando la etiqueta del palet y la del hueco. Nada físico se da por hecho sin una lectura. |
 | **Usuarios y acceso** | Web de presentación con inicio de sesión (usuario y contraseña). El administrador crea las cuentas, elige rol, módulos permitidos y si cada persona entra al programa completo o directamente a la PDA. Cambio de contraseña obligatorio en el primer acceso. |
 | **Integración SGA** | Modo módulo o independiente, qué sistema manda en cada dato, eventos (webhooks), API REST, PDA y exportación/importación CSV. |
 
