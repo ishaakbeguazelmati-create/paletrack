@@ -49,13 +49,10 @@ La aplicación es un único archivo `index.html`, sin servidor ni instalación.
 | Recepción | `cmolina` | `1234` | Programa |
 | Control de stock | `aperez` | `1234` | Programa |
 | Operario | `jortega` | `1234` | PDA |
-   - **Marta Ruiz** — Administradora (lo ve todo)
-   - **Carlos Molina** — Recepción y expedición
-   - **Andrés Pérez** — Control de stock
-   - **Javier Ortega / Lucía Sanz** — Operarios (solo terminal de escaneo)
-3. Pulsa **?** (arriba a la derecha) en cualquier pantalla para ver la ayuda y el tutorial guiado.
 
-**Para una demostración rápida:** abre *Incidencias*, entra en una y pulsa *Revisar hueco* en el plan de búsqueda: el palet perdido aparece en uno de esos huecos y la incidencia se resuelve sola.
+3. Pulsa **?** (arriba a la derecha) en cualquier pantalla para ver la ayuda de esa pantalla.
+
+**Para una demostración rápida:** abre *Incidencias*, entra en una abierta y pulsa *Enviar a la PDA*. Luego ve a *Terminal de escaneo → Tareas*, elige una tarea y usa *Simular lectura (demo)* para escanear el hueco y el palet: cuando aparece el palet perdido, la incidencia se resuelve sola.
 
 ## Capturas
 
