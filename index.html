@@ -583,6 +583,8 @@ pre.code{margin:0;background:light-dark(#0f1b28,#0b1117);color:#d6e2ef;border-ra
  .lxcard{position:static;order:-1}.lxacc{padding:32px 0 56px}.lxfootin{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:920px){.lxrole code{font-size:11.5px}.lxrole{padding:12px}}
+
+.lxchips .chip{font-family:"IBM Plex Sans",sans-serif}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.dataset.l??h.textContent):''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1525,7 +1527,7 @@ function lxAcceso(){const e=S.ui.lerr||'',lg=S.ui.llast||'';
 function landingHTML(){const p=lxPage(),F={inicio:lxInicio,funciona:lxFunciona,'3d':lx3d,mapa:lxMapa,pda:lxPda,palets:lxPalets,acceso:lxAcceso}[p];
  return`<div class=lx data-page=${p}>${lxHead(p)}<main>${F()}</main>${lxFoot()}</div>`}
 function lxMount(){const p=lxPage();if(p!==LXLAST){$('#login').scrollTo(0,0);LXLAST=p}
- if(p==='3d')setTimeout(v3Mount,0);
+ if(p==='3d'){S.ui.v3cam=null;S.ui.v3sel=null;setTimeout(v3Mount,0)}
  if(p==='mapa'){S.ui.mf='all';S.ui.msel=null;S.ui.mll={c:[40.2,-3.7],z:6};setTimeout(mapMount,0)}}
 function showLogin(){const l=$('#login');l.innerHTML=landingHTML();l.hidden=false;document.body.classList.remove('pda','pda-multi');lxMount();setTimeout(()=>{const u=$('#lgu');(u&&u.value?$('#lgp'):u)?.focus({preventScroll:true})},30)}
 function doLogin(){const lg=$('#lgu').value.trim().toLowerCase(),pw=$('#lgp').value,rem=$('#lgrem').checked,u=S.users.find(x=>x.login===lg);S.ui.llast=lg;S.ui.lrem=rem;
