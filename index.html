@@ -379,6 +379,8 @@ pre.code{margin:0;background:light-dark(#0f1b28,#0b1117);color:#d6e2ef;border-ra
 .lwh.sel>span{outline:3px solid #1d2d3e}
 .leaflet-container{font-family:"IBM Plex Sans",sans-serif}
 @media(max-width:980px){.lmap{height:60vh}}
+.ltruck>span{display:flex!important;align-items:center;justify-content:center;gap:4px;border-radius:14px!important;color:#fff;font:700 13px "IBM Plex Sans",sans-serif}
+.mours{display:grid;background:var(--infbg);border-radius:12px;padding:12px 14px}.mours b{font-size:30px;line-height:1.1}.mours span{font-weight:600}.mours small{color:var(--mute);font-size:12.5px;margin-top:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.dataset.l??h.textContent):''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1337,10 +1339,10 @@ const MCOL={cli:'#0f8a5f',pro:'#5b5bd6',tra:'#c77700',pal:'#8a8f98'};
 const TCOL={out:'#0064d9',in:'#7a4fd6'};
 let MDRAG=null,MMOVED=false;
 function trips(){const T=now(),o=[];
- S.shp.forEach(x=>{const c=S.co.find(y=>y.id===x.co);if(!c)return;const d=kmG(WHG,geoOf(c)),dur=tripMs(d);if(T>=x.t&&T<x.t+dur)o.push({k:'out',id:x.id,co:c,from:WHG,to:geoOf(c),dep:x.t,eta:x.t+dur,p:(T-x.t)/dur,st:'run',n:x.pal.length,tr:x.tr,plate:x.plate,km:d,pal:x.pal})});
- (S.asn||[]).forEach(a=>{const c=S.co.find(y=>y.id===a.co);if(!c)return;const d=kmG(geoOf(c),WHG),dur=tripMs(d),dep=a.eta-dur,st=T<dep?'wait':T<a.eta?'run':'dock';o.push({k:'in',id:a.id,co:c,from:geoOf(c),to:WHG,dep,eta:a.eta,p:st==='run'?(T-dep)/dur:st==='wait'?0:1,st,n:a.lines.reduce((s,l)=>s+(+l.n||1),0),tr:a.tr,km:d,lines:a.lines,alb:a.alb})});
+ S.shp.forEach(x=>{const c=S.co.find(y=>y.id===x.co);if(!c||!GEO[c.c])return;const d=tripKm(c),dur=tripDur(c);if(T>=x.t&&T<x.t+dur)o.push({k:'out',id:x.id,co:c,from:WHG,to:geoOf(c),dep:x.t,eta:x.t+dur,p:(T-x.t)/dur,st:'run',n:x.pal.length,tr:x.tr,plate:x.plate,km:d,pal:x.pal})});
+ (S.asn||[]).forEach(a=>{const c=S.co.find(y=>y.id===a.co);if(!c||!GEO[c.c])return;const d=tripKm(c),dur=tripDur(c),dep=a.eta-dur,st=T<dep?'wait':T<a.eta?'run':'dock';o.push({k:'in',id:a.id,co:c,from:geoOf(c),to:WHG,dep,eta:a.eta,p:st==='run'?(T-dep)/dur:st==='wait'?0:1,st,n:a.lines.reduce((s,l)=>s+(+l.n||1),0),tr:a.tr,km:d,lines:a.lines,alb:a.alb})});
  return o}
-function coStats(c){const T=now(),D30=T-30*DAY,dur=tripMs(kmG(WHG,geoOf(c)));
+function coStats(c){const T=now(),D30=T-30*DAY,dur=tripDur(c);
  const sh=S.shp.filter(x=>x.co===c.id&&x.t>=D30),del=sh.filter(x=>x.t+dur<=T);
  return{sh,del:del.reduce((s,x)=>s+x.pal.length,0),pla:S.as.filter(a=>a.st==='fuera'&&a.co===c.id),eur:bal(c.id),
   rcv:S.rcv.filter(x=>x.co===c.id&&x.t>=D30).reduce((s,x)=>s+(x.pal||[]).length,0),
@@ -1374,11 +1376,13 @@ function mapPanel(){const sel=S.ui.msel||{},TR=trips(),q=S.ui.mq||'';let h='';
  if(sel.t==='trip'){const t=TR.find(x=>x.id===sel.id);if(!t)h=ms('info','Ese camión ya ha llegado a su destino.');else{const pc=Math.round(t.p*100),tr=S.co.find(c=>c.id===t.tr);
   h=`<div class=mph><span class=mdot style="background:${TCOL[t.k]}"></span><div><b>${t.k==='out'?`Expedición ${t.id}`:`Llegada ${t.id}`}</b><small>${t.k==='out'?`Almacén → ${esc(t.co.n)}`:`${esc(t.co.n)} → Almacén`}</small></div></div>
   <dl class=kv><dt>Estado</dt><dd>${t.st==='run'?'En ruta':t.st==='wait'?'Pendiente de salir':'En el muelle, pendiente de recepción'}</dd><dt>Transportista</dt><dd>${esc(tr?tr.n:'—')}</dd>${t.plate?`<dt>Matrícula</dt><dd class=mono>${esc(t.plate)}</dd>`:''}<dt>Salida</dt><dd>${etaTxt(t.dep)}</dd><dt>Llegada estimada</dt><dd><b>${etaTxt(t.eta)}</b></dd><dt>Distancia</dt><dd>${Math.round(t.km)} km</dd></dl>
-  ${t.st==='run'?`<div class=mbig><i class=mbar><i style="width:${pc}%;background:${TCOL[t.k]}"></i></i><small>${pc} % del trayecto · quedan ${Math.max(1,Math.round((t.eta-now())/60000))} min</small></div>`:''}
+  ${t.st==='run'?`<div class=mbig><i class=mbar><i style="width:${pc}%;background:${TCOL[t.k]}"></i></i><small>${pc} % del trayecto · quedan ${Math.max(1,Math.round((t.eta-now())/60000))} min</small></div>`:''}${ms('info','<b>Posición estimada, sin GPS.</b> Se calcula con la hora de salida escaneada en el muelle y la ruta por carretera. Si el transportista comparte el GPS de su camión, aquí se vería la posición real.')}
   <h4>${t.n} palet${t.n>1?'s':''} a bordo</h4><div class=mlist>${t.k==='out'?t.pal.map(P).filter(Boolean).map(p=>`<a href="#palet-${p.id}"><b class=mono>${sh(p.id)}</b><span>${esc(prod(p.sku).n)}</span></a>`).join(''):t.lines.map(l=>`<div><b class=mono>${l.sscc?sh(l.sscc):'sin etiqueta'}</b><span>${esc(prod(l.sku).n)} · lote ${esc(l.lot)}</span></div>`).join('')}</div>
   ${t.k==='out'?`<a class="btn" href="#exp-${t.id}">Abrir la expedición</a>`:`<a class="btn" href="#nueva-recepcion">Ir a recepciones</a>`}`}}
  else if(sel.t==='co'){const c=S.co.find(x=>x.id===sel.id),st=coStats(c),mine=TR.filter(t=>t.co.id===c.id||t.tr===c.id);
-  h=`<div class=mph><span class=mdot style="background:${MCOL[c.t]}"></span><div><b>${esc(c.n)}</b><small>${CTYPE[c.t]} · ${esc(c.c)} · ${Math.round(kmG(WHG,geoOf(c)))} km</small></div></div>
+  const inr=mine.filter(t=>t.co.id===c.id&&t.st!=='dock').reduce((s,t)=>s+t.n,0),ours=st.pla.length+Math.max(st.eur,0)+inr;
+  h=`<div class=mph><span class=mdot style="background:${MCOL[c.t]}"></span><div><b>${esc(c.n)}</b><small>${CTYPE[c.t]} · ${esc(c.c)} · ${Math.round(tripKm(c))} km por carretera</small></div></div>
+  <div class=mours><b>${ours}</b><span>palet${ours===1?'':'s'} nuestros allí o en camino</span><small>${[st.eur>0?`${st.eur} EUR que nos debe`:'',st.pla.length?`${st.pla.length} de plástico`:'',inr?`${inr} en camión hacia allí`:''].filter(Boolean).join(' · ')||'Ninguno ahora mismo'}</small></div>
   <div class=mst>${c.t==='cli'?`<div><b>${st.del}</b><small>palets entregados (30 días)</small></div>`:c.t==='pro'?`<div><b>${st.rcv}</b><small>palets recibidos (30 días)</small></div>`:`<div><b>${st.trn}</b><small>viajes (30 días)</small></div>`}
    <div><b>${mine.filter(t=>t.st==='run').length}</b><small>camiones en ruta</small></div>
    ${st.pla.length?`<div><b>${st.pla.length}</b><small>palets de plástico en su poder</small></div>`:''}
@@ -1406,10 +1410,10 @@ function pMapa(){setTimeout(mapMount,0);const TR=trips(),run=TR.filter(t=>t.st==
  `<div class=pc><div class=mgrid><section class="panel mapbox"><div class=mtools><div class=chips>${[['all','Todo'],['ruta','En ruta'],['cli','Clientes'],['pro','Proveedores'],['tra','Transportistas'],['pla','Plástico fuera'],['eur','Saldo EUR']].map(([k,t])=>`<button class="chip${f===k?' on':''}" data-act=mfil data-k=${k}>${t}</button>`).join('')}</div>
  <div class=mzb><span class=mlive><i></i>En directo</span><button class="btn icon" data-act=mzoom data-z=in aria-label="Acercar">+</button><button class="btn icon" data-act=mzoom data-z=out aria-label="Alejar">−</button><button class=btn data-act=mzoom data-z=wh>Almacén</button><button class=btn data-act=mzoom data-z=mad>Madrid</button><button class=btn data-act=mzoom data-z=es>España</button></div></div>
  <div class=lwrap><div id=lmap class=lmap></div><p id=lmapn class=lnote hidden>Sin conexión con el mapa base: se muestra un contorno simplificado.</p></div>
- <div class=mleg><span><i style="background:${MCOL.cli}"></i>Cliente</span><span><i style="background:${MCOL.pro}"></i>Proveedor</span><span><i style="background:${MCOL.tra}"></i>Transportista</span><span><i style="background:${TCOL.out}"></i>Camión que sale</span><span><i style="background:${TCOL.in}"></i>Camión que llega</span><span class=mute>El número de cada punto son los palets que están allí o van hacia allí. Es un mapa real: arrastra para moverte y acerca con la rueda, los dedos o los botones para ver provincias, pueblos y calles.</span></div></section>
+ <div class=mleg><span><i style="background:${MCOL.cli}"></i>Cliente</span><span><i style="background:${MCOL.pro}"></i>Proveedor</span><span><i style="background:${MCOL.tra}"></i>Transportista</span><span><i style="background:${TCOL.out}"></i>Camión que sale</span><span><i style="background:${TCOL.in}"></i>Camión que llega</span><span class=mute>El número de cada punto son los palets nuestros que hay allí. Los camiones van por su ruta por carretera; su posición es estimada (sin GPS). Arrastra y acerca para ver provincias, pueblos y calles.</span></div></section>
  <aside class="panel mpanel"><div class=bd id=mpanel>${mapPanel()}</div></aside></div></div>`}
 let MSIG='';
-function mapTick(){if(route()[0]!=='mapa')return;if(mapLive()){const TR=trips(),sig=TR.map(t=>t.id+t.st).join();if(sig!==MSIG){MSIG=sig;mapLayers()}else TR.forEach(t=>{const m=LTRK[t.id];if(m&&t.st==='run'){const[a,b]=m._ab;m.setLatLng([a[0]+(b[0]-a[0])*t.p,a[1]+(b[1]-a[1])*t.p])}});const run=TR.filter(t=>t.st==='run');if($('#mk1'))$('#mk1').textContent=run.length;if($('#mk2'))$('#mk2').textContent=run.reduce((s,t)=>s+t.n,0);const sel=S.ui.msel||{},el=$('#mpanel');if(el&&(sel.t==='trip'||!sel.t)&&document.activeElement?.id!=='mq')el.innerHTML=mapPanel();return}if(!$('#msvg'))return;const TR=trips(),sig=TR.map(t=>t.id+t.st).join();
+function mapTick(){if(route()[0]!=='mapa')return;if(mapLive()){const TR=trips(),sig=TR.map(t=>t.id+t.st).join();if(sig!==MSIG){MSIG=sig;mapLayers()}else TR.forEach(t=>{const m=LTRK[t.id];if(m&&t.st==='run')m.setLatLng(tripPos(t))});const run=TR.filter(t=>t.st==='run');if($('#mk1'))$('#mk1').textContent=run.length;if($('#mk2'))$('#mk2').textContent=run.reduce((s,t)=>s+t.n,0);const sel=S.ui.msel||{},el=$('#mpanel');if(el&&(sel.t==='trip'||!sel.t)&&document.activeElement?.id!=='mq')el.innerHTML=mapPanel();return}if(!$('#msvg'))return;const TR=trips(),sig=TR.map(t=>t.id+t.st).join();
  if(sig!==MSIG){MSIG=sig;render();return}
  TR.filter(t=>t.st==='run').forEach(t=>{const g=$(`[data-trip="${t.id}"]`);if(g){const[x,y]=truckXY(t);g.dataset.x=x;g.dataset.y=y}});mapApply();
  const sel=S.ui.msel||{};if(sel.t==='trip'||!sel.t){const el=$('#mpanel');if(el&&document.activeElement?.id!=='mq')el.innerHTML=mapPanel()}}
@@ -1426,6 +1430,25 @@ document.addEventListener('pointerdown',e=>{const svg=e.target.closest&&e.target
 document.addEventListener('pointermove',e=>{if(!MDRAG)return;const dx=e.clientX-MDRAG.x,dy=e.clientY-MDRAG.y;if(Math.abs(dx)+Math.abs(dy)>5)MMOVED=true;if(!MMOVED)return;const v=MDRAG.v;S.ui.mv={x:v.x-dx/MDRAG.r.width*v.w,y:v.y-dy/MDRAG.r.height*v.h,w:v.w,h:v.h};mapApply()});
 document.addEventListener('pointerup',()=>{if(MDRAG){MDRAG=null;if(MMOVED){save();setTimeout(()=>{MMOVED=false},50)}}});
 
+/* ----- rutas por carretera (OSRM, se guardan en el navegador) ----- */
+const RTK='paletrack-rutas-v1';let RTC=(()=>{try{return JSON.parse(localStorage.getItem(RTK))||{}}catch(e){return{}}})(),RTD={},RTBUSY=false;
+function polyDec(s){let i=0,la=0,lo=0,o=[];while(i<s.length){let b,sh=0,r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);la+=r&1?~(r>>1):r>>1;sh=0;r=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5}while(b>=32);lo+=r&1?~(r>>1):r>>1;o.push([la/1e5,lo/1e5])}return o}
+function polyEnc(p){let o='',a0=0,b0=0;const e=v=>{v=v<0?~(v<<1):v<<1;let s='';while(v>=32){s+=String.fromCharCode((32|(v&31))+63);v>>=5}return s+String.fromCharCode(v+63)};for(const[a,b]of p){const x=Math.round(a*1e5),y=Math.round(b*1e5);o+=e(x-a0)+e(y-b0);a0=x;b0=y}return o}
+function simp(p,t){if(p.length<3)return p;let dm=0,ix=0;const a=p[0],b=p[p.length-1],dx=b[1]-a[1],dy=b[0]-a[0],L=Math.hypot(dx,dy)||1e-9;for(let i=1;i<p.length-1;i++){const d=Math.abs(dy*(p[i][1]-a[1])-dx*(p[i][0]-a[0]))/L;if(d>dm){dm=d;ix=i}}return dm>t?simp(p.slice(0,ix+1),t).slice(0,-1).concat(simp(p.slice(ix),t)):[a,b]}
+const hav=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function routeOf(cid){if(RTD[cid])return RTD[cid];const r=RTC[cid];if(!r)return null;const pts=polyDec(r.p),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+hav(pts[i-1],pts[i]));return RTD[cid]={pts,cum,d:r.d,km:r.km}}
+function alongRoute(rt,f){const L=rt.cum[rt.cum.length-1]*Math.min(1,Math.max(0,f));let lo=0,hi=rt.cum.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(rt.cum[m]<L)lo=m;else hi=m}const seg=rt.cum[hi]-rt.cum[lo]||1,k=(L-rt.cum[lo])/seg,a=rt.pts[lo],b=rt.pts[hi];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+async function routesLoad(){if(RTBUSY)return;RTBUSY=true;
+ for(const c of S.co.filter(c=>GEO[c.c]&&!RTC[c.id])){if(route()[0]!=='mapa')break;const d=llOf(c);
+  try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${WHG[1]},${WHG[0]};${d[1]},${d[0]}?overview=full&geometries=polyline`);if(!r.ok)break;const j=await r.json(),rt=j.routes&&j.routes[0];if(!rt)continue;
+   RTC[c.id]={p:polyEnc(simp(polyDec(rt.geometry),0.00012)),d:Math.round(rt.duration),km:Math.round(rt.distance/100)/10};try{localStorage.setItem(RTK,JSON.stringify(RTC))}catch(e){}if(mapLive())mapLayers()}catch(e){break}
+  await new Promise(r=>setTimeout(r,350))}
+ RTBUSY=false}
+const tripDur=c=>{const r=routeOf(c.id);return r?(r.d*1.15+900)*1000:tripMs(kmG(WHG,llOf(c)))};
+const tripKm=c=>{const r=routeOf(c.id);return r?r.km:kmG(WHG,llOf(c))};
+function tripPos(t){const r=routeOf(t.co.id),f=t.k==='out'?t.p:1-t.p;if(r)return alongRoute(r,f);const a=WHG,b=llOf(t.co);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+const routeLine=c=>{const r=routeOf(c.id);return r?r.pts:[WHG,llOf(c)]};
+
 /* ----- mapa real (Leaflet + mapa base de OpenStreetMap/CARTO) ----- */
 let LMAP=null,LLAY=null,LTRK={},LBASE=0;
 const LJS='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',LCSS='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
@@ -1439,25 +1462,25 @@ function mapMount(){const el=$('#lmap');if(!el)return;
   const v=S.ui.mll||{c:[40.15,-3.6],z:6};
   LMAP=L.map($('#lmap'),{minZoom:5,maxZoom:18,zoomSnap:.5,worldCopyJump:false}).setView(v.c,v.z);
   let ok=0,err=0;
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'})
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · rutas OSRM'})
    .on('tileload',()=>{ok++}).on('tileerror',()=>{err++;if(err>6&&!ok&&!LBASE){LBASE=1;L.polygon(ESP.map(([lo,la])=>[la,lo]),{color:'#b9c4b4',weight:1,fillColor:'#f7f8f4',fillOpacity:1}).addTo(LMAP).bringToBack();const n=$('#lmapn');if(n)n.hidden=false}}).addTo(LMAP);
   LBASE=0;
   LMAP.on('moveend',()=>{const c=LMAP.getCenter();S.ui.mll={c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:LMAP.getZoom()};save()});
   LMAP.on('zoomend',()=>$('#lmap')?.classList.toggle('zhi',LMAP.getZoom()>=9));$('#lmap').classList.toggle('zhi',LMAP.getZoom()>=9);
-  LLAY=L.layerGroup().addTo(LMAP);mapLayers()})
+  LLAY=L.layerGroup().addTo(LMAP);mapLayers();routesLoad()})
  .catch(()=>{const e=$('#lmap');if(e){e.outerHTML=`<div class=mwrap>${mapSVG()}</div>`;mapApply()}})}
 function divI(html,cls,sz){return L.divIcon({html,className:'lic '+cls,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})}
 function mapLayers(){if(!mapLive())return;LLAY.clearLayers();LTRK={};const f=S.ui.mf||'all',sel=S.ui.msel||{},TR=trips();
  const cos=S.co.filter(c=>GEO[c.c]).map(c=>{const st=coStats(c),w=st.pla.length+Math.max(st.eur,0)+TR.filter(t=>t.co.id===c.id&&t.st!=='dock').reduce((s,t)=>s+t.n,0);return{c,st,w}});
  const vis=x=>f==='all'||(f==='ruta'&&TR.some(t=>t.co.id===x.c.id&&t.st==='run'))||(f==='pla'&&x.st.pla.length)||(f==='eur'&&x.st.eur)||(f===x.c.t);
- cos.filter(x=>vis(x)&&(x.st.sh.length||x.st.rcv)).forEach(x=>L.polyline([WHG,llOf(x.c)],{color:sel.t==='co'&&sel.id===x.c.id?'#0064d9':'#7d93ab',weight:sel.t==='co'&&sel.id===x.c.id?3:1.5,dashArray:'4 6',opacity:.8,interactive:false}).addTo(LLAY));
- TR.filter(t=>t.st==='run'&&(f==='all'||f==='ruta'||f===t.co.t)).forEach(t=>{const on=sel.t==='trip'&&sel.id===t.id,a=t.k==='out'?WHG:llOf(t.co),b=t.k==='out'?llOf(t.co):WHG,p=[a[0]+(b[0]-a[0])*t.p,a[1]+(b[1]-a[1])*t.p];
-  L.polyline([a,b],{color:TCOL[t.k],weight:on?4:3,dashArray:'8 6',opacity:on?1:.75,interactive:false}).addTo(LLAY);
-  const m=L.marker(p,{icon:divI(`<span style="background:${TCOL[t.k]}"><svg viewBox="-8 -6 16 12" width=18 height=14>${TRK}</svg></span>`,'ltruck'+(on?' sel':''),30),zIndexOffset:1000}).addTo(LLAY);
-  m.bindTooltip(`${t.k==='out'?'Expedición':'Llegada'} ${t.id} · ${esc(t.co.n)} · llega ${etaTxt(t.eta)}`,{direction:'top',offset:[0,-14]});m.on('click',()=>mapSelect({t:'trip',id:t.id}));m._ab=[a,b];LTRK[t.id]=m});
+ cos.filter(x=>vis(x)&&(x.st.sh.length||x.st.rcv)).forEach(x=>L.polyline(routeLine(x.c),{color:sel.t==='co'&&sel.id===x.c.id?'#0064d9':'#7d93ab',weight:sel.t==='co'&&sel.id===x.c.id?3:1.5,dashArray:'4 6',opacity:.8,interactive:false}).addTo(LLAY));
+ TR.filter(t=>t.st==='run'&&(f==='all'||f==='ruta'||f===t.co.t)).forEach(t=>{const on=sel.t==='trip'&&sel.id===t.id,p=tripPos(t);
+  L.polyline(routeLine(t.co),{color:TCOL[t.k],weight:on?4:3,dashArray:'8 6',opacity:on?1:.75,interactive:false}).addTo(LLAY);
+  const m=L.marker(p,{icon:L.divIcon({className:'lic ltruck'+(on?' sel':''),iconSize:[54,28],iconAnchor:[27,14],html:`<span style="background:${TCOL[t.k]}"><svg viewBox="-8 -6 16 12" width=18 height=14>${TRK}</svg><b>${t.n}</b></span>`}),zIndexOffset:1000}).addTo(LLAY);
+  m.bindTooltip(`<b>${t.n} palet${t.n>1?'s':''} a bordo</b><br>${t.k==='out'?'Hacia':'Desde'} ${esc(t.co.n)} · llega ${etaTxt(t.eta)}<br><small>Posición estimada</small>`,{direction:'top',offset:[0,-14]});m.on('click',()=>mapSelect({t:'trip',id:t.id}));LTRK[t.id]=m});
  cos.filter(vis).forEach(x=>{const on=sel.t==='co'&&sel.id===x.c.id,sz=Math.round(22+Math.min(14,Math.sqrt(x.w)*3));
-  const m=L.marker(llOf(x.c),{icon:L.divIcon({className:'lic lpin'+(on?' sel':''),iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<span style="background:${MCOL[x.c.t]}">${x.w||''}</span><em>${esc(x.c.n.replace(/ (S\.A\.|S\.L\.|S\.C\.A\.)$/,''))}</em>`}),zIndexOffset:on?900:x.w}).addTo(LLAY);
-  m.bindTooltip(`<b>${esc(x.c.n)}</b><br>${CTYPE[x.c.t]} · ${esc(x.c.c)}`,{direction:'top',offset:[0,-sz/2]});m.on('click',()=>mapSelect({t:'co',id:x.c.id}))});
+  const m=L.marker(llOf(x.c),{icon:L.divIcon({className:'lic lpin'+(on?' sel':''),iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<span style="background:${MCOL[x.c.t]}">${x.w||''}</span><em>${esc(x.c.n.replace(/ (S\.A\.|S\.L\.|S\.C\.A\.)$/,''))}${x.w?` · ${x.w} palets nuestros`:''}</em>`}),zIndexOffset:on?900:x.w}).addTo(LLAY);
+  const inr=TR.filter(t=>t.co.id===x.c.id&&t.st!=='dock').reduce((s,t)=>s+t.n,0);m.bindTooltip(`<b>${esc(x.c.n)}</b><br>${CTYPE[x.c.t]} · ${esc(x.c.c)}<br><b>${x.w} palet${x.w===1?'':'s'} nuestros</b>${x.w?`<br><small>${[x.st.eur>0?x.st.eur+' EUR que nos debe':'',x.st.pla.length?x.st.pla.length+' de plástico':'',inr?inr+' en camino':''].filter(Boolean).join(' · ')}</small>`:''}`,{direction:'top',offset:[0,-sz/2]});m.on('click',()=>mapSelect({t:'co',id:x.c.id}))});
  const w=L.marker(WHG,{icon:L.divIcon({className:'lic lwh'+(sel.t==='wh'?' sel':''),iconSize:[34,34],iconAnchor:[17,17],html:`<span>${ic('pal')}</span><em>Almacén MAD-01</em>`}),zIndexOffset:2000}).addTo(LLAY);
  w.bindTooltip('<b>Nuestro almacén</b><br>MAD-01 · Getafe',{direction:'top',offset:[0,-18]});w.on('click',()=>mapSelect({t:'wh'}))}
 function mapSelect(sel){if(MMOVED)return;S.ui.msel=sel&&sel.t?sel:null;save();const p=$('#mpanel');if(p)p.innerHTML=mapPanel();mapLayers();
