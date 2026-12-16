@@ -21,10 +21,10 @@ En un almacén se pierden palets: se dejan en un hueco distinto al registrado, n
 | **Recepciones** | Remitente, transportista, matrícula, albarán y muelle. Avisos de llegada del SGA. Se respeta la etiqueta SSCC del remitente o se genera una propia (GS1-128). |
 | **Expediciones** | Destinatario, transportista, matrícula, albarán/CMR y precinto. Selección de palets por FEFO, control de propietario y albarán de salida. |
 | **Trazabilidad** | Cada movimiento con número de documento, fecha, usuario, origen y destino. |
-| **Palets perdidos** | Detección (palets sin lectura > 7 días), incidencia con **plan de búsqueda** por cercanía, rondas de lectura RFID y baja con motivo. |
+| **Palets perdidos** | Detección (palets sin escanear > 7 días), incidencia con **plan de búsqueda** por cercanía que se ejecuta en la PDA, y baja con motivo. |
 | **Inventario cíclico** | Recuento por rack cada 30 días y exactitud de inventario (IRA). |
 | **Palets vacíos (envases)** | Tipos (EUR, americano, medio, plástico, CHEP, LPR, desechable), compras y coste medio, inspección y clasificación (A/B/C, reparar, desechar), reparaciones, cargos por palets no aptos y **cuenta de palets por empresa**. |
-| **Palets identificados** | Palets de plástico seguidos uno a uno con código GRAI y RFID: en almacén, con carga, en cliente, retorno vencido. |
+| **Palets identificados** | Palets de plástico seguidos uno a uno con su etiqueta GRAI: en almacén, con carga, en cliente, retorno vencido. |
 | **Tareas para la PDA** | La oficina decide qué ubicar, trasladar, verificar o revisar; el operario lo ejecuta en la PDA escaneando la etiqueta del palet y la del hueco. Nada físico se da por hecho sin una lectura. |
 | **Usuarios y acceso** | Web de presentación con inicio de sesión (usuario y contraseña). El administrador crea las cuentas, elige rol, módulos permitidos y si cada persona entra al programa completo o directamente a la PDA. Cambio de contraseña obligatorio en el primer acceso. |
 | **Integración SGA** | Modo módulo o independiente, qué sistema manda en cada dato, eventos (webhooks), API REST, PDA y exportación/importación CSV. |
@@ -76,14 +76,14 @@ La aplicación es un único archivo `index.html`, sin servidor ni instalación.
 
 - Los datos y los usuarios se guardan en el navegador de cada persona: no se comparten entre dispositivos y las contraseñas, aunque no se guardan en claro, no tienen la seguridad de un sistema real con servidor.
 - La cámara se usa mediante foto (no vídeo en directo).
-- La integración con SGA, los lectores RFID y la impresión de etiquetas están simulados.
+- La integración con SGA y la impresión de etiquetas están simuladas. En la PDA hay un botón «Simular lectura (demo)» porque en la demostración no hay etiquetas físicas.
 
 ## Hoja de ruta
 
 1. Backend con base de datos y API REST real (autenticación, multiusuario, auditoría).
 2. Conectores para SGA concretos y eventos en tiempo real.
 3. App de terminal para PDA Android con lectura continua por cámara.
-4. Integración con lectores RFID fijos y de carretilla.
+4. Lectura RFID como ampliación futura (hoy todo funciona con código de barras).
 5. Impresión directa de etiquetas en impresoras térmicas (ZPL).
 
 ## Estructura
