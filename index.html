@@ -333,6 +333,52 @@ pre.code{margin:0;background:light-dark(#0f1b28,#0b1117);color:#d6e2ef;border-ra
 .btn.sim{justify-self:start;color:var(--mute);font-size:13px;border:1px dashed var(--line)}
 .lloc{display:grid;gap:6px;margin-top:12px}.lloc .llbl{max-width:280px}
 .fld .row{display:flex;flex-wrap:nowrap;gap:8px;align-items:stretch}.fld .row>input,.fld .row>select{flex:1;min-width:0}.fld .row>.btn{flex:none}
+/* mapa en directo */
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.mapbox{overflow:hidden}.mtools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mzb{display:flex;gap:6px;align-items:center}.mzb .btn.icon{font-size:18px;font-weight:700;width:36px}
+.mlive{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--pos);margin-right:6px}.mlive i{width:8px;height:8px;border-radius:50%;background:var(--pos);animation:mpulse 1.6s infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pos) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.mwrap{position:relative}#msvg{display:block;width:100%;height:min(66vh,600px);touch-action:none;cursor:grab;user-select:none}#msvg:active{cursor:grabbing}
+.msea{fill:#d8e6f2}.mland{fill:#f7f8f4;stroke:#b9c4b4;stroke-width:1;vector-effect:non-scaling-stroke}.mforeign{fill:#e9ecee;stroke:#cfd5d9;stroke-width:1;vector-effect:non-scaling-stroke}
+.mrefd{fill:#9aa3ad}.mref{font:500 11px "IBM Plex Sans",sans-serif;fill:#8a939d}
+.mroute{stroke:#9fb3c8;stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.mroute.on{stroke:var(--pri);stroke-width:2}
+.mtrip{stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke;opacity:.7}.mtrip.on{opacity:1;stroke-width:3.5}
+.mpin,.mtruck,.mwh{cursor:pointer}.mpc{stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px #0004)}
+.mpin.sel .mpc,.mtruck.sel .mtc,.mwh.sel .mwhr{stroke:#1d2d3e;stroke-width:3}
+.mpn{font:700 10.5px "IBM Plex Sans",sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+.mlab{font:600 11.5px "IBM Plex Sans",sans-serif;fill:#1d2d3e;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+#msvg.far .mpin.near .mlab{display:none}
+.mtc{stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px #0005)}.mwhr{fill:var(--pri);stroke:#fff;stroke-width:2;filter:drop-shadow(0 1px 3px #0005)}.mwhl{font-weight:700}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:12.5px}.mleg span{display:inline-flex;align-items:center;gap:6px}.mleg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mpanel .bd{display:grid;gap:12px}.mpanel h4{font-size:13px;color:var(--mute);margin-top:4px}
+.mph{display:flex;gap:10px;align-items:flex-start}.mph b{display:block;font-size:16px}.mph small{color:var(--mute);font-size:13px}
+.mdot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:5px}
+.mrow{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--soft);border:1px solid transparent;border-radius:10px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}.mrow:hover{border-color:var(--pri)}
+.mrt{display:grid;gap:3px;flex:1;min-width:0}.mrt small{color:var(--mute);font-size:12.5px}
+.mbar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.mbar>i{display:block;height:100%;border-radius:3px}
+.mbig{display:grid;gap:6px}.mbig small{color:var(--mute);font-size:12.5px}
+.mst{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mst div{background:var(--soft);border-radius:10px;padding:10px 12px;display:grid}.mst b{font-size:22px}.mst small{color:var(--mute);font-size:12px}
+.mlist{display:grid;gap:4px;max-height:220px;overflow:auto}.mlist>a,.mlist>div{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:8px;background:var(--soft);font-size:13px;text-decoration:none;color:inherit}.mlist span{color:var(--mute);text-align:right}
+@media(max-width:980px){.mgrid{grid-template-columns:minmax(0,1fr)}#msvg{height:56vh}}
+.mtools .chip{font-family:inherit;font-weight:600}
+#msvg{height:auto;aspect-ratio:1100/850;max-height:640px}
+.mlist b{white-space:nowrap}
+/* mapa real */
+.lwrap{position:relative}.lmap{height:min(66vh,620px);background:#e8eef3;z-index:0}
+.lnote{position:absolute;left:12px;bottom:12px;z-index:500;background:var(--card);padding:6px 10px;border-radius:8px;font-size:12.5px;box-shadow:var(--sh)}
+.lic{background:none;border:0}
+.lpin>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0006;color:#fff;font:700 12px "IBM Plex Sans",sans-serif}
+.lpin.sel>span{outline:3px solid #1d2d3e}
+.lic em{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font:600 12px "IBM Plex Sans",sans-serif;font-style:normal;color:#1d2d3e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;display:none;pointer-events:none}
+.zhi .lic em,.lwh em,.lic.sel em{display:block}
+.ltruck>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px #0007}
+.ltruck.sel>span{outline:3px solid #1d2d3e}
+.lwh>span{display:grid;place-items:center;width:100%;height:100%;border-radius:9px;background:var(--pri);border:2px solid #fff;box-shadow:0 2px 6px #0007;color:#fff}.lwh>span svg{width:20px;height:20px}
+.lwh.sel>span{outline:3px solid #1d2d3e}
+.leaflet-container{font-family:"IBM Plex Sans",sans-serif}
+@media(max-width:980px){.lmap{height:60vh}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.dataset.l??h.textContent):''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -474,7 +520,7 @@ const ICO={
  info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.5',check:'M5 12.5l4.5 4.5L19 7.5',x:'M6 6l12 12M18 6L6 18',err:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6',
  warn:'M12 3.5l9.5 17h-19zM12 10v4.5M12 17.5v.5',ok:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6',scan:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10',
  label:'M4 4h16v16H4zM8 8v8M10.5 8v8M13 8v8M16 8v8',truck:'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
- inb:'M12 3v12M7 10l5 5 5-5M4 17v3h16v-3',copy:'M8 8h12v12H8zM16 8V4H4v12h4',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',chev:'M9 6l6 6-6 6',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',radio:'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13',
+ inb:'M12 3v12M7 10l5 5 5-5M4 17v3h16v-3',copy:'M8 8h12v12H8zM16 8V4H4v12h4',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',chev:'M9 6l6 6-6 6',pin:'M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',radio:'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13',
  back:'M15 6l-6 6 6 6',plus:'M12 5v14M5 12h14',reset:'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4',pal:'M3 14h18M3 18h18M5 14v4M12 14v4M19 14v4M6 5h12v9H6z',bld:'M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2',
  help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.5',trash:'M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',doc:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',cam:'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5'};
 const ic=(k,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
@@ -871,7 +917,7 @@ function pShps(){const{rows,html}=docFilters('fx',S.shp,'Destinatario'),td=S.shp
  return head('','Expediciones','Salidas de camiones: a qué empresa va cada palet y con qué transportista.',`<a class="btn pri" href="#nueva-expedicion">${ic('plus')}Nueva expedición</a>`,attrs([['Expediciones hoy',num(td.length)],['Palets expedidos hoy',num(td.reduce((s,d)=>s+d.pal.length,0))],['Últimos 7 días',num(S.shp.filter(d=>now()-d.t<7*DAY).length)+' camiones'],['Vacíos EUR pendientes',num(S.shp.reduce((s,d)=>s+d.eur-d.ret,0))]]))+
  `<div class=pc>${guide('expediciones')}${integ().mode==='mod'&&integ().own.shp==='in'?ms('info',`Modo módulo: las órdenes de carga llegan desde <b>${esc(integ().sga)}</b>. Aquí se confirma con escaneo qué palets suben al camión y se controla el intercambio.`):''}${html}<section class=panel data-tour=table><header><h2>Expediciones (${rows.length})</h2></header>${tbl('shp',docCols('exp','Destinatario'),rows,{s:'t',d:-1,href:d=>'exp-'+d.id})}</section></div>`}
 function pShp(id){const d=SHP(id);if(!d)return notFound('Expedición no encontrada','','expediciones','Expediciones');const ps=d.pal.map(P).filter(Boolean);
- return head(bcA('expediciones','Expediciones'),`Expedición ${d.id}`,`Destinatario: ${coLink(d.co)}`,`<button class="btn pri" data-act=dalb data-id=${d.id}>${ic('doc')}Ver albarán</button>`,
+ return head(bcA('expediciones','Expediciones'),`Expedición ${d.id}`,`Destinatario: ${coLink(d.co)}`,`<button class="btn" data-act=gomap data-id=${d.id} data-co=${d.co}>${ic('pin')}Ver en el mapa</button><button class="btn pri" data-act=dalb data-id=${d.id}>${ic('doc')}Ver albarán</button>`,
   attrs([['Fecha',fdt(d.t)],['Transportista',esc(coN(d.tr))],['Matrícula',esc(d.plate),'big'],['Albarán',esc(d.alb)],['Precinto',esc(d.seal||'—')],['Palets',d.pal.length],['Valor',eur(ps.reduce((s,p)=>s+val(p),0))]]))+
  `<div class=pc>${guide('exp')}${d.eur&&d.ret<d.eur?ms('warn',`Salieron ${d.eur} palets EUR y el transportista devolvió ${d.ret} vacíos: <b>${esc(coN(d.tr))} nos debe ${d.eur-d.ret}</b>. Consulta la <a href="#cuenta">cuenta de palets</a>.`):''}
  <section class=panel data-tour=table><header><h2>Palets expedidos (${ps.length})</h2></header>${tbl('shpp',[{k:'id',l:'SSCC',h:p=>`<a class=mono href="#palet-${p.id}">${p.id}</a>`,nw:1},{k:'sku',l:'Producto',v:p=>prod(p.sku).n,h:p=>`<div class=two>${esc(prod(p.sku).n)}<small>lote ${esc(p.lot)} · cad. ${fd(p.exp)}</small></div>`},{k:'qty',l:'Cajas',r:1},{k:'pt',l:'Palet',v:p=>PTs[p.pt]},{k:'own',l:'Propietario',v:p=>coN(p.own)},{k:'from',l:'Salió de',v:p=>(p.hist.find(e=>e.k==='EXP')||{}).f||''},{k:'v',l:'Valor',r:1,v:val,h:p=>eur(val(p))}],ps,{s:'id',per:40,msort:false})}</section></div>`}
@@ -1123,14 +1169,14 @@ function envClick(a,b){switch(a){
  }return false}
 
 /* ================= USUARIOS, PERMISOS Y SESIÓN ================= */
-const MODS=[['inicio','Inicio (panel de control)'],['terminal','Terminal de escaneo (PDA)'],['recepciones','Recepciones'],['movimientos','Movimientos'],['expediciones','Expediciones'],['palets','Stock de palets'],['plano','Plano del almacén'],['incidencias','Incidencias'],['inventario','Inventario cíclico'],['envases','Parque de palets'],['cuenta','Cuenta por empresa'],['empresas','Empresas'],['productos','Contenido'],['usuarios','Usuarios (administración)'],['integracion','Integración con SGA']];
+const MODS=[['inicio','Inicio (panel de control)'],['terminal','Terminal de escaneo (PDA)'],['recepciones','Recepciones'],['movimientos','Movimientos'],['expediciones','Expediciones'],['palets','Stock de palets'],['plano','Plano del almacén'],['mapa','Mapa en directo'],['incidencias','Incidencias'],['inventario','Inventario cíclico'],['envases','Parque de palets'],['cuenta','Cuenta por empresa'],['empresas','Empresas'],['productos','Contenido'],['usuarios','Usuarios (administración)'],['integracion','Integración con SGA']];
 const SUBP={palets:['palet'],recepciones:['rec','nueva-recepcion'],expediciones:['exp','nueva-expedicion'],incidencias:['inc'],inventario:['recuento'],empresas:['empresa'],usuarios:['usuario'],terminal:['palet']};
 const ALLM=MODS.map(m=>m[0]);
 const ROLES={
  admin:{n:'Administrador',d:'Acceso completo y gestión de usuarios, permisos e integración.',mods:ALLM,acc:'app'},
  jefe:{n:'Jefe de almacén',d:'Toda la operativa y el control del almacén.',mods:ALLM.filter(m=>!['usuarios','integracion'].includes(m)),acc:'app'},
- rec:{n:'Recepción y expedición',d:'Muelles: recepciones, expediciones, ubicación y palets vacíos.',mods:['inicio','terminal','recepciones','movimientos','expediciones','palets','plano','envases','cuenta','empresas'],acc:'app'},
- stock:{n:'Control de stock',d:'Stock, plano, incidencias, inventario cíclico y palets vacíos.',mods:['inicio','terminal','palets','plano','movimientos','incidencias','inventario','envases','cuenta','productos'],acc:'app'},
+ rec:{n:'Recepción y expedición',d:'Muelles: recepciones, expediciones, ubicación y palets vacíos.',mods:['inicio','terminal','recepciones','movimientos','expediciones','palets','plano','mapa','envases','cuenta','empresas'],acc:'app'},
+ stock:{n:'Control de stock',d:'Stock, plano, incidencias, inventario cíclico y palets vacíos.',mods:['inicio','terminal','palets','plano','mapa','movimientos','incidencias','inventario','envases','cuenta','productos'],acc:'app'},
  oper:{n:'Operario / carretillero',d:'Solo la PDA: ubicar, mover, verificar, cargar camiones y retornos.',mods:['terminal'],acc:'pda'}};
 const shortN=(n,a)=>a?`${(n||'?')[0].toUpperCase()}. ${a}`:n;
 const ini=u=>u?((u.n[0]||'')+((u.a||'')[0]||u.n[1]||'')).toUpperCase():'';
@@ -1271,6 +1317,153 @@ function tkEmpty(){const t=tState(),k=S.tk.find(x=>x.id===t.task);if(!k)return;c
   else if(p&&p.st!=='lost'){const i=lose(p,`no encontrado al verificar ${k.loc}`);ok=0;m=`${sh(p.id)} no está en ${k.loc}: abierta la incidencia ${i.id}`}
   tkClose(k,'done',m)});t.task=null;t.step=0;tLog(ok,m)}
 
+/* ================= MAPA EN DIRECTO ================= */
+const GEO={'Getafe':[40.305,-3.732],'Madrid':[40.4168,-3.7038],'Alcorcón':[40.345,-3.824],'Leganés':[40.327,-3.764],'Alcalá de Henares':[40.482,-3.364],'Jaén':[37.779,-3.785],'Valencia':[39.47,-0.376],'Lugo':[43.012,-7.556],'Ávila':[40.656,-4.7],'Tudela':[42.065,-1.605],'Zaragoza':[41.649,-0.889],'Alcobendas':[40.547,-3.642],'San Fernando de Henares':[40.425,-3.535],'Toledo':[39.863,-4.027],'Valladolid':[41.652,-4.724],'Zamora':[41.503,-5.744]};
+const WHG=[40.29,-3.745];
+const MC=Math.cos(40*Math.PI/180);
+const prj=([la,lo])=>[(lo+9.6)*100*MC,(44.1-la)*100];
+const ESP=[[-8.87,41.87],[-8.88,42.2],[-9.08,42.75],[-9.27,42.9],[-9.2,43.18],[-8.95,43.3],[-8.4,43.38],[-8.23,43.48],[-7.9,43.77],[-7.5,43.72],[-7.05,43.55],[-6.2,43.57],[-5.85,43.66],[-5.3,43.53],[-4.5,43.4],[-3.8,43.47],[-3.2,43.4],[-2.9,43.33],[-2.0,43.32],[-1.78,43.37],[-1.4,43.25],[-0.7,42.9],[0.0,42.7],[0.7,42.85],[1.45,42.6],[1.98,42.45],[2.65,42.35],[3.17,42.43],[3.2,41.95],[2.8,41.65],[2.2,41.38],[1.6,41.2],[1.0,41.05],[0.85,40.7],[0.6,40.4],[0.1,40.0],[-0.33,39.45],[-0.2,39.0],[0.2,38.75],[-0.48,38.34],[-0.7,37.95],[-0.69,37.63],[-1.3,37.55],[-1.65,37.37],[-1.9,36.95],[-2.19,36.72],[-2.9,36.75],[-3.5,36.72],[-4.4,36.72],[-4.9,36.5],[-5.35,36.15],[-5.6,36.02],[-6.0,36.2],[-6.3,36.53],[-6.4,36.8],[-6.9,37.15],[-7.4,37.18],[-7.5,37.5],[-7.25,38.2],[-7.1,38.8],[-7.0,39.1],[-7.5,39.65],[-6.9,40.25],[-6.85,41.0],[-6.2,41.6],[-6.55,41.95],[-7.2,41.88],[-8.1,41.82]];
+const POR=[[-8.87,41.87],[-8.1,41.82],[-7.2,41.88],[-6.55,41.95],[-6.2,41.6],[-6.85,41.0],[-6.9,40.25],[-7.5,39.65],[-7.0,39.1],[-7.1,38.8],[-7.25,38.2],[-7.5,37.5],[-7.4,37.18],[-8.0,37.0],[-8.99,37.02],[-8.8,38.0],[-8.9,38.5],[-9.5,38.75],[-9.07,39.6],[-8.85,40.6],[-8.67,41.15]];
+const FRA=[[-1.78,43.37],[-1.4,43.25],[-0.7,42.9],[0.0,42.7],[0.7,42.85],[1.45,42.6],[1.98,42.45],[2.65,42.35],[3.17,42.43],[3.1,43.1],[3.6,43.4],[4.6,43.5],[4.6,44.6],[-1.6,44.6],[-1.25,44.0]];
+const AFR=[[-6.0,35.75],[-5.4,35.9],[-4.4,35.2],[-2.9,35.25],[-2.0,35.1],[-1.0,35.7],[0.2,35.85],[1.4,36.55],[3.0,36.8],[4.6,36.9],[4.6,34.6],[-6.6,34.6],[-6.3,35.4]];
+const ISL=[[2.95,39.62,.42,.2],[4.1,39.97,.2,.08],[1.42,38.98,.14,.12]];
+const REFC=[['Barcelona',41.39,2.17],['Sevilla',37.39,-5.98],['Bilbao',43.26,-2.93],['Málaga',36.72,-4.42],['A Coruña',43.36,-8.41],['Murcia',37.98,-1.13]];
+const MVES={x:0,y:0,w:1100,h:850};
+const MVMAD=(()=>{const[a,b]=prj([40.62,-3.95]),[c,d]=prj([40.2,-3.28]);return{x:a,y:b,w:c-a,h:(c-a)*850/1100}})();
+const kmG=(a,b)=>{const r=Math.PI/180,dla=(b[0]-a[0])*r,dlo=(b[1]-a[1])*r,x=Math.sin(dla/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dlo/2)**2;return 2*6371*Math.asin(Math.sqrt(x))*1.25};
+const tripMs=d=>(d/70+.25)*HR;
+const geoOf=c=>GEO[c.c]||WHG;
+const MCOL={cli:'#0f8a5f',pro:'#5b5bd6',tra:'#c77700',pal:'#8a8f98'};
+const TCOL={out:'#0064d9',in:'#7a4fd6'};
+let MDRAG=null,MMOVED=false;
+function trips(){const T=now(),o=[];
+ S.shp.forEach(x=>{const c=S.co.find(y=>y.id===x.co);if(!c)return;const d=kmG(WHG,geoOf(c)),dur=tripMs(d);if(T>=x.t&&T<x.t+dur)o.push({k:'out',id:x.id,co:c,from:WHG,to:geoOf(c),dep:x.t,eta:x.t+dur,p:(T-x.t)/dur,st:'run',n:x.pal.length,tr:x.tr,plate:x.plate,km:d,pal:x.pal})});
+ (S.asn||[]).forEach(a=>{const c=S.co.find(y=>y.id===a.co);if(!c)return;const d=kmG(geoOf(c),WHG),dur=tripMs(d),dep=a.eta-dur,st=T<dep?'wait':T<a.eta?'run':'dock';o.push({k:'in',id:a.id,co:c,from:geoOf(c),to:WHG,dep,eta:a.eta,p:st==='run'?(T-dep)/dur:st==='wait'?0:1,st,n:a.lines.reduce((s,l)=>s+(+l.n||1),0),tr:a.tr,km:d,lines:a.lines,alb:a.alb})});
+ return o}
+function coStats(c){const T=now(),D30=T-30*DAY,dur=tripMs(kmG(WHG,geoOf(c)));
+ const sh=S.shp.filter(x=>x.co===c.id&&x.t>=D30),del=sh.filter(x=>x.t+dur<=T);
+ return{sh,del:del.reduce((s,x)=>s+x.pal.length,0),pla:S.as.filter(a=>a.st==='fuera'&&a.co===c.id),eur:bal(c.id),
+  rcv:S.rcv.filter(x=>x.co===c.id&&x.t>=D30).reduce((s,x)=>s+(x.pal||[]).length,0),
+  trn:S.shp.filter(x=>x.tr===c.id&&x.t>=D30).length+S.rcv.filter(x=>x.tr===c.id&&x.t>=D30).length}}
+const mvb=()=>S.ui.mv||MVES;
+const mscale=()=>{const el=$('#msvg'),pw=el&&el.clientWidth||800;return mvb().w/pw*1.05};
+const ppath=pts=>'M'+pts.map(([lo,la])=>prj([la,lo]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+const truckXY=t=>{const a=prj(t.from),b=prj(t.to);return[a[0]+(b[0]-a[0])*t.p,a[1]+(b[1]-a[1])*t.p]};
+const TRK='<path d="M-6 -3h7v6h-7zM1 -1h3l2 2v2h-5z" fill="#fff"/>';
+function mapSVG(){const vb=mvb(),sc=mscale(),f=S.ui.mf||'all',sel=S.ui.msel||{},TR=trips();
+ const isl=ISL.map(([lo,la,rx,ry])=>{const[x,y]=prj([la,lo]);return`<ellipse cx=${x.toFixed(1)} cy=${y.toFixed(1)} rx=${(rx*100*MC).toFixed(1)} ry=${(ry*100).toFixed(1)} class=mland />`}).join('');
+ const refs=REFC.map(([n,la,lo])=>{const[x,y]=prj([la,lo]);return`<g class=msc data-x=${x} data-y=${y}><circle r=2.5 class=mrefd /><text x=5 y=4 class=mref>${n}</text></g>`}).join('');
+ const wh=prj(WHG);
+ const cos=S.co.filter(c=>GEO[c.c]).map(c=>{const st=coStats(c),w=st.pla.length+Math.max(st.eur,0)+TR.filter(t=>t.co===c.id&&t.st!=='dock').reduce((s,t)=>s+t.n,0);return{c,st,w}});
+ const vis=x=>f==='all'||(f==='ruta'&&TR.some(t=>t.co===x.c.id&&t.st==='run'))||(f==='pla'&&x.st.pla.length)||(f==='eur'&&x.st.eur)||(f===x.c.t);
+ const routes=cos.filter(x=>vis(x)&&(x.st.sh.length||x.st.rcv)).map(x=>{const[a,b]=prj(geoOf(x.c));return`<line x1=${wh[0]} y1=${wh[1]} x2=${a} y2=${b} class="mroute${sel.t==='co'&&sel.id===x.c.id?' on':''}" />`}).join('');
+ const tl=TR.filter(t=>t.st==='run'&&(f==='all'||f==='ruta'||f===t.co.t)).map(t=>{const a=prj(t.from),b=prj(t.to),[x,y]=truckXY(t),on=sel.t==='trip'&&sel.id===t.id;
+  return`<line x1=${a[0]} y1=${a[1]} x2=${b[0]} y2=${b[1]} class="mtrip${on?' on':''}" stroke="${TCOL[t.k]}" /><g class="msc mtruck${on?' sel':''}" data-act=msel data-k=trip data-id=${t.id} data-x=${x} data-y=${y} data-trip=${t.id}><circle r=11 fill="${TCOL[t.k]}" class=mtc /><g transform="scale(1.3)">${TRK}</g><title>${t.k==='out'?'Expedición':'Llegada'} ${t.id} · ${esc(t.co.n)}</title></g>`}).join('');
+ const pins=cos.filter(vis).sort((a,b)=>a.w-b.w).map(x=>{const[px,py]=prj(geoOf(x.c)),r=7+Math.min(9,Math.sqrt(x.w)*1.6),on=sel.t==='co'&&sel.id===x.c.id,near=kmG(WHG,geoOf(x.c))<70;
+  return`<g class="msc mpin${on?' sel':''}${near?' near':''}" data-act=msel data-k=co data-id=${x.c.id} data-x=${px} data-y=${py}><circle r=${r.toFixed(1)} fill="${MCOL[x.c.t]}" class=mpc />${x.w?`<text class=mpn y=4>${x.w}</text>`:''}<text class=mlab y=${(r+12).toFixed(0)}>${esc(x.c.c)}</text><title>${esc(x.c.n)} · ${CTYPE[x.c.t]}</title></g>`}).join('');
+ const SC=sc;return(`<svg id=msvg class="${vb.w>400?'far':''}" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" role="img" aria-label="Mapa de empresas y camiones"><rect x=-2000 y=-2000 width=6000 height=6000 class=msea /><path d="${ppath(FRA)}" class=mforeign /><path d="${ppath(AFR)}" class=mforeign /><path d="${ppath(POR)}" class=mforeign /><path d="${ppath(ESP)}" class=mland />${isl}${refs}${routes}${tl}
+ <g class="msc mwh${sel.t==='wh'?' sel':''}" data-act=msel data-k=wh data-x=${wh[0]} data-y=${wh[1]}><rect x=-12 y=-12 width=24 height=24 rx=5 class=mwhr /><path d="M-6 3h12M-6 6h12M-4 -5h8v6h-8z" stroke="#fff" stroke-width=1.6 fill=none /><text class="mlab mwhl" y=26>Almacén MAD-01</text><title>Nuestro almacén · Getafe</title></g>${pins}</svg>`).replace(/data-x=([\d.e-]+) data-y=([\d.e-]+)/g,(q,x,y)=>`${q} transform="translate(${x} ${y}) scale(${SC})"`)}
+function mapApply(){const svg=$('#msvg');if(!svg)return;const vb=mvb(),sc=mscale();svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);svg.classList.toggle('far',vb.w>400);
+ svg.querySelectorAll('.msc').forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${sc})`))}
+function mapZoom(f,cx,cy){const v={...mvb()};const nw=Math.min(1400,Math.max(60,v.w*f)),nh=nw*v.h/v.w;if(cx==null){cx=v.x+v.w/2;cy=v.y+v.h/2}
+ v.x=cx-(cx-v.x)*nw/v.w;v.y=cy-(cy-v.y)*nh/v.h;v.w=nw;v.h=nh;S.ui.mv=v;mapApply()}
+const etaTxt=t=>new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+function tripRow(t){const pc=Math.round(t.p*100);return`<button class=mrow data-act=msel data-k=trip data-id=${t.id}><span class=mdot style="background:${TCOL[t.k]}"></span><span class=mrt><b>${t.k==='out'?'→ '+esc(t.co.c):'← '+esc(t.co.c)}</b><small>${t.k==='out'?'Expedición':'Llegada'} ${t.id} · ${t.n} palet${t.n>1?'s':''} · ${t.st==='run'?`llega ${etaTxt(t.eta)}`:t.st==='wait'?`sale ${etaTxt(t.dep)}`:'en muelle'}</small>${t.st==='run'?`<i class=mbar><i style="width:${pc}%;background:${TCOL[t.k]}"></i></i>`:''}</span></button>`}
+function mapPanel(){const sel=S.ui.msel||{},TR=trips(),q=S.ui.mq||'';let h='';
+ const srch=`<label class=fld><span>Buscar un palet que ha salido (SSCC o últimos dígitos)</span><input id=mq value="${esc(q)}" placeholder="p. ej. 1047198" autocomplete=off inputmode=numeric></label><div id=mqr>${mapFind(q)}</div>`;
+ if(sel.t==='trip'){const t=TR.find(x=>x.id===sel.id);if(!t)h=ms('info','Ese camión ya ha llegado a su destino.');else{const pc=Math.round(t.p*100),tr=S.co.find(c=>c.id===t.tr);
+  h=`<div class=mph><span class=mdot style="background:${TCOL[t.k]}"></span><div><b>${t.k==='out'?`Expedición ${t.id}`:`Llegada ${t.id}`}</b><small>${t.k==='out'?`Almacén → ${esc(t.co.n)}`:`${esc(t.co.n)} → Almacén`}</small></div></div>
+  <dl class=kv><dt>Estado</dt><dd>${t.st==='run'?'En ruta':t.st==='wait'?'Pendiente de salir':'En el muelle, pendiente de recepción'}</dd><dt>Transportista</dt><dd>${esc(tr?tr.n:'—')}</dd>${t.plate?`<dt>Matrícula</dt><dd class=mono>${esc(t.plate)}</dd>`:''}<dt>Salida</dt><dd>${etaTxt(t.dep)}</dd><dt>Llegada estimada</dt><dd><b>${etaTxt(t.eta)}</b></dd><dt>Distancia</dt><dd>${Math.round(t.km)} km</dd></dl>
+  ${t.st==='run'?`<div class=mbig><i class=mbar><i style="width:${pc}%;background:${TCOL[t.k]}"></i></i><small>${pc} % del trayecto · quedan ${Math.max(1,Math.round((t.eta-now())/60000))} min</small></div>`:''}
+  <h4>${t.n} palet${t.n>1?'s':''} a bordo</h4><div class=mlist>${t.k==='out'?t.pal.map(P).filter(Boolean).map(p=>`<a href="#palet-${p.id}"><b class=mono>${sh(p.id)}</b><span>${esc(prod(p.sku).n)}</span></a>`).join(''):t.lines.map(l=>`<div><b class=mono>${l.sscc?sh(l.sscc):'sin etiqueta'}</b><span>${esc(prod(l.sku).n)} · lote ${esc(l.lot)}</span></div>`).join('')}</div>
+  ${t.k==='out'?`<a class="btn" href="#exp-${t.id}">Abrir la expedición</a>`:`<a class="btn" href="#nueva-recepcion">Ir a recepciones</a>`}`}}
+ else if(sel.t==='co'){const c=S.co.find(x=>x.id===sel.id),st=coStats(c),mine=TR.filter(t=>t.co.id===c.id||t.tr===c.id);
+  h=`<div class=mph><span class=mdot style="background:${MCOL[c.t]}"></span><div><b>${esc(c.n)}</b><small>${CTYPE[c.t]} · ${esc(c.c)} · ${Math.round(kmG(WHG,geoOf(c)))} km</small></div></div>
+  <div class=mst>${c.t==='cli'?`<div><b>${st.del}</b><small>palets entregados (30 días)</small></div>`:c.t==='pro'?`<div><b>${st.rcv}</b><small>palets recibidos (30 días)</small></div>`:`<div><b>${st.trn}</b><small>viajes (30 días)</small></div>`}
+   <div><b>${mine.filter(t=>t.st==='run').length}</b><small>camiones en ruta</small></div>
+   ${st.pla.length?`<div><b>${st.pla.length}</b><small>palets de plástico en su poder</small></div>`:''}
+   ${st.eur?`<div><b style="color:${st.eur>0?'var(--pos)':'var(--neg)'}">${st.eur>0?'+':''}${st.eur}</b><small>${st.eur>0?'palets EUR que nos debe':'palets EUR que le debemos'}</small></div>`:''}</div>
+  ${mine.length?`<h4>Camiones</h4>${mine.map(tripRow).join('')}`:''}
+  ${st.pla.length?`<h4>Palets de plástico en su poder</h4><div class=mlist>${st.pla.map(a=>`<a href="#envases"><b class=mono>${shG(a.id)}</b><span>desde hace ${Math.max(1,Math.round((now()-a.since)/DAY))} días${a.due&&a.due<now()?' · <b style="color:var(--neg)">retorno vencido</b>':''}</span></a>`).join('')}</div>`:''}
+  ${st.sh.length?`<h4>Últimas expediciones</h4><div class=mlist>${st.sh.slice(-5).reverse().map(x=>`<a href="#exp-${x.id}"><b class=mono>${x.id}</b><span>${fd(x.t)} · ${x.pal.length} palets</span></a>`).join('')}</div>`:''}
+  <a class=btn href="#empresa-${c.id}">Abrir la ficha de la empresa</a>`}
+ else if(sel.t==='wh'){h=`<div class=mph><span class=mdot style="background:var(--pri)"></span><div><b>Almacén MAD-01</b><small>Getafe · nuestro almacén</small></div></div><div class=mst><div><b>${live().length}</b><small>palets dentro</small></div><div><b>${TR.filter(t=>t.k==='out'&&t.st==='run').length}</b><small>camiones saliendo</small></div><div><b>${TR.filter(t=>t.k==='in'&&t.st!=='dock').length}</b><small>camiones llegando</small></div></div><a class="btn pri" href="#plano">Ver el plano del almacén</a>`}
+ else{const run=TR.filter(t=>t.st!=='dock').sort((a,b)=>a.eta-b.eta);
+  h=`<h4>Camiones en ruta o previstos (${run.length})</h4>${run.length?run.map(tripRow).join(''):'<p class="sm mute">No hay camiones en ruta en este momento.</p>'}<p class="sm mute">Pulsa un camión o una empresa del mapa para ver qué palets lleva o tiene.</p>`}
+ return srch+(sel.t?`<button class="btn ghost" data-act=msel data-k="" style="justify-self:start">${ic('back')}Ver todo</button>`:'')+h}
+function mapFind(q){q=(q||'').replace(/\D/g,'');if(q.length<4)return'';
+ const p=S.pallets.find(x=>x.id.endsWith(q))||S.pallets.find(x=>x.id.includes(q));
+ if(p){if(isLive(p))return ms('info',`<b>${sh(p.id)}</b> está en el almacén${p.loc?`, hueco <b class=mono>${p.loc}</b>`:''}. <a href="#palet-${p.id}">Abrir ficha</a>`);
+  const x=S.shp.find(y=>y.id===p.shp),t=x&&trips().find(y=>y.id===x.id);
+  if(t)return ms('info',`<b>${sh(p.id)}</b> va en el camión ${esc(t.plate||'')} hacia <b>${esc(t.co.n)}</b>. Llega a las ${etaTxt(t.eta)}. <button class="btn ghost" data-act=msel data-k=trip data-id=${t.id}>Ver camión</button>`);
+  if(x){const c=S.co.find(y=>y.id===x.co);return ms('ok',`<b>${sh(p.id)}</b> se entregó a <b>${esc(c?c.n:x.co)}</b> (${esc(c?c.c:'')}) el ${fd(x.t)}. <button class="btn ghost" data-act=msel data-k=co data-id=${x.co}>Ver en el mapa</button>`)}
+  return ms('warn',`<b>${sh(p.id)}</b> ya no está en el almacén (${STL[stKey(p)]||'baja'}).`)}
+ const a=S.as.find(x=>x.id.endsWith(q));if(a){const c=a.co&&S.co.find(y=>y.id===a.co);return ms('info',`Palet de plástico <b>${shG(a.id)}</b>: ${AST[a.st].toLowerCase()}${c?` en <b>${esc(c.n)}</b>. <button class="btn ghost" data-act=msel data-k=co data-id=${c.id}>Ver en el mapa</button>`:'.'}`)}
+ return ms('warn','No hay ningún palet con ese número.')}
+function pMapa(){setTimeout(mapMount,0);const TR=trips(),run=TR.filter(t=>t.st==='run'),pla=S.as.filter(a=>a.st==='fuera').length,debe=S.co.reduce((s,c)=>s+Math.max(0,bal(c.id)),0),f=S.ui.mf||'all';
+ return head('','Mapa en directo','Dónde están los palets que han salido del almacén: camiones en ruta, clientes, proveedores y transportistas. Se actualiza solo cada pocos segundos.','',
+  attrs([['Camiones en ruta',`<span id=mk1>${run.length}</span>`],['Palets en ruta',`<span id=mk2>${run.reduce((s,t)=>s+t.n,0)}</span>`],['Palets de plástico en clientes',num(pla)],['Palets EUR que nos deben',num(debe)]]))+
+ `<div class=pc><div class=mgrid><section class="panel mapbox"><div class=mtools><div class=chips>${[['all','Todo'],['ruta','En ruta'],['cli','Clientes'],['pro','Proveedores'],['tra','Transportistas'],['pla','Plástico fuera'],['eur','Saldo EUR']].map(([k,t])=>`<button class="chip${f===k?' on':''}" data-act=mfil data-k=${k}>${t}</button>`).join('')}</div>
+ <div class=mzb><span class=mlive><i></i>En directo</span><button class="btn icon" data-act=mzoom data-z=in aria-label="Acercar">+</button><button class="btn icon" data-act=mzoom data-z=out aria-label="Alejar">−</button><button class=btn data-act=mzoom data-z=wh>Almacén</button><button class=btn data-act=mzoom data-z=mad>Madrid</button><button class=btn data-act=mzoom data-z=es>España</button></div></div>
+ <div class=lwrap><div id=lmap class=lmap></div><p id=lmapn class=lnote hidden>Sin conexión con el mapa base: se muestra un contorno simplificado.</p></div>
+ <div class=mleg><span><i style="background:${MCOL.cli}"></i>Cliente</span><span><i style="background:${MCOL.pro}"></i>Proveedor</span><span><i style="background:${MCOL.tra}"></i>Transportista</span><span><i style="background:${TCOL.out}"></i>Camión que sale</span><span><i style="background:${TCOL.in}"></i>Camión que llega</span><span class=mute>El número de cada punto son los palets que están allí o van hacia allí. Es un mapa real: arrastra para moverte y acerca con la rueda, los dedos o los botones para ver provincias, pueblos y calles.</span></div></section>
+ <aside class="panel mpanel"><div class=bd id=mpanel>${mapPanel()}</div></aside></div></div>`}
+let MSIG='';
+function mapTick(){if(route()[0]!=='mapa')return;if(mapLive()){const TR=trips(),sig=TR.map(t=>t.id+t.st).join();if(sig!==MSIG){MSIG=sig;mapLayers()}else TR.forEach(t=>{const m=LTRK[t.id];if(m&&t.st==='run'){const[a,b]=m._ab;m.setLatLng([a[0]+(b[0]-a[0])*t.p,a[1]+(b[1]-a[1])*t.p])}});const run=TR.filter(t=>t.st==='run');if($('#mk1'))$('#mk1').textContent=run.length;if($('#mk2'))$('#mk2').textContent=run.reduce((s,t)=>s+t.n,0);const sel=S.ui.msel||{},el=$('#mpanel');if(el&&(sel.t==='trip'||!sel.t)&&document.activeElement?.id!=='mq')el.innerHTML=mapPanel();return}if(!$('#msvg'))return;const TR=trips(),sig=TR.map(t=>t.id+t.st).join();
+ if(sig!==MSIG){MSIG=sig;render();return}
+ TR.filter(t=>t.st==='run').forEach(t=>{const g=$(`[data-trip="${t.id}"]`);if(g){const[x,y]=truckXY(t);g.dataset.x=x;g.dataset.y=y}});mapApply();
+ const sel=S.ui.msel||{};if(sel.t==='trip'||!sel.t){const el=$('#mpanel');if(el&&document.activeElement?.id!=='mq')el.innerHTML=mapPanel()}}
+setInterval(()=>{if(!document.hidden)try{mapTick()}catch(e){}},5000);
+function mapClick(a,b){switch(a){
+ case'msel':{if(mapLive()){mapSelect(b.dataset.k?{t:b.dataset.k,id:b.dataset.id}:null);return true}if(MMOVED){MMOVED=false;return true}const k=b.dataset.k;S.ui.msel=k?{t:k,id:b.dataset.id}:null;render();if(k&&innerWidth<980)setTimeout(()=>$('#mpanel')?.scrollIntoView({behavior:'smooth',block:'start'}),50);return true}
+ case'gomap':{const t=trips().find(x=>x.id===b.dataset.id);S.ui.msel=t?{t:'trip',id:t.id}:{t:'co',id:b.dataset.co};location.hash='mapa';return true}
+ case'mfil':S.ui.mf=b.dataset.k;if(mapLive()){$$('[data-act=mfil]').forEach(x=>x.classList.toggle('on',x.dataset.k===S.ui.mf));mapLayers();save()}else render();return true;
+ case'mzoom':{const z=b.dataset.z;if(mapLive()){if(z==='in')LMAP.zoomIn();else if(z==='out')LMAP.zoomOut();else if(z==='wh')LMAP.flyTo(WHG,15);else if(z==='mad')LMAP.flyToBounds([[40.18,-4.0],[40.62,-3.28]]);else LMAP.flyTo([40.15,-3.6],6);return true}if(z==='in')mapZoom(1/1.5);else if(z==='out')mapZoom(1.5);else{S.ui.mv=z==='mad'?{...MVMAD}:null;mapApply()}save();return true}
+ }return false}
+document.addEventListener('input',e=>{if(e.target.id==='mq'){S.ui.mq=e.target.value;const r=$('#mqr');if(r)r.innerHTML=mapFind(e.target.value)}});
+document.addEventListener('wheel',e=>{const svg=e.target.closest&&e.target.closest('#msvg');if(!svg)return;e.preventDefault();const r=svg.getBoundingClientRect(),v=mvb(),cx=v.x+(e.clientX-r.left)/r.width*v.w,cy=v.y+(e.clientY-r.top)/r.height*v.h;mapZoom(e.deltaY>0?1.2:1/1.2,cx,cy)},{passive:false});
+document.addEventListener('pointerdown',e=>{const svg=e.target.closest&&e.target.closest('#msvg');if(!svg)return;MDRAG={x:e.clientX,y:e.clientY,v:{...mvb()},r:svg.getBoundingClientRect()};MMOVED=false});
+document.addEventListener('pointermove',e=>{if(!MDRAG)return;const dx=e.clientX-MDRAG.x,dy=e.clientY-MDRAG.y;if(Math.abs(dx)+Math.abs(dy)>5)MMOVED=true;if(!MMOVED)return;const v=MDRAG.v;S.ui.mv={x:v.x-dx/MDRAG.r.width*v.w,y:v.y-dy/MDRAG.r.height*v.h,w:v.w,h:v.h};mapApply()});
+document.addEventListener('pointerup',()=>{if(MDRAG){MDRAG=null;if(MMOVED){save();setTimeout(()=>{MMOVED=false},50)}}});
+
+/* ----- mapa real (Leaflet + mapa base de OpenStreetMap/CARTO) ----- */
+let LMAP=null,LLAY=null,LTRK={},LBASE=0;
+const LJS='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',LCSS='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+function leafletLoad(){return new Promise((res,rej)=>{if(window.L)return res();if(!document.querySelector('link[data-lf]')){const c=document.createElement('link');c.rel='stylesheet';c.href=LCSS;c.dataset.lf=1;document.head.appendChild(c)}
+ const s=document.createElement('script');s.src=LJS;s.onload=()=>res();s.onerror=()=>{s.remove();rej()};document.head.appendChild(s);setTimeout(()=>window.L?res():rej(),9000)})}
+const hsh=t=>[...t].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+const llOf=c=>{const g=GEO[c.c]||WHG,h=Math.abs(hsh(c.id));return[g[0]+((h%9)-4)*0.0035,g[1]+(((h>>4)%9)-4)*0.0045]};
+const mapLive=()=>LMAP&&$('#lmap')&&LMAP.getContainer()===$('#lmap');
+function mapMount(){const el=$('#lmap');if(!el)return;
+ leafletLoad().then(()=>{if(!$('#lmap'))return;if(LMAP){try{LMAP.remove()}catch(e){}LMAP=null}
+  const v=S.ui.mll||{c:[40.15,-3.6],z:6};
+  LMAP=L.map($('#lmap'),{minZoom:5,maxZoom:18,zoomSnap:.5,worldCopyJump:false}).setView(v.c,v.z);
+  let ok=0,err=0;
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'})
+   .on('tileload',()=>{ok++}).on('tileerror',()=>{err++;if(err>6&&!ok&&!LBASE){LBASE=1;L.polygon(ESP.map(([lo,la])=>[la,lo]),{color:'#b9c4b4',weight:1,fillColor:'#f7f8f4',fillOpacity:1}).addTo(LMAP).bringToBack();const n=$('#lmapn');if(n)n.hidden=false}}).addTo(LMAP);
+  LBASE=0;
+  LMAP.on('moveend',()=>{const c=LMAP.getCenter();S.ui.mll={c:[+c.lat.toFixed(5),+c.lng.toFixed(5)],z:LMAP.getZoom()};save()});
+  LMAP.on('zoomend',()=>$('#lmap')?.classList.toggle('zhi',LMAP.getZoom()>=9));$('#lmap').classList.toggle('zhi',LMAP.getZoom()>=9);
+  LLAY=L.layerGroup().addTo(LMAP);mapLayers()})
+ .catch(()=>{const e=$('#lmap');if(e){e.outerHTML=`<div class=mwrap>${mapSVG()}</div>`;mapApply()}})}
+function divI(html,cls,sz){return L.divIcon({html,className:'lic '+cls,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]})}
+function mapLayers(){if(!mapLive())return;LLAY.clearLayers();LTRK={};const f=S.ui.mf||'all',sel=S.ui.msel||{},TR=trips();
+ const cos=S.co.filter(c=>GEO[c.c]).map(c=>{const st=coStats(c),w=st.pla.length+Math.max(st.eur,0)+TR.filter(t=>t.co.id===c.id&&t.st!=='dock').reduce((s,t)=>s+t.n,0);return{c,st,w}});
+ const vis=x=>f==='all'||(f==='ruta'&&TR.some(t=>t.co.id===x.c.id&&t.st==='run'))||(f==='pla'&&x.st.pla.length)||(f==='eur'&&x.st.eur)||(f===x.c.t);
+ cos.filter(x=>vis(x)&&(x.st.sh.length||x.st.rcv)).forEach(x=>L.polyline([WHG,llOf(x.c)],{color:sel.t==='co'&&sel.id===x.c.id?'#0064d9':'#7d93ab',weight:sel.t==='co'&&sel.id===x.c.id?3:1.5,dashArray:'4 6',opacity:.8,interactive:false}).addTo(LLAY));
+ TR.filter(t=>t.st==='run'&&(f==='all'||f==='ruta'||f===t.co.t)).forEach(t=>{const on=sel.t==='trip'&&sel.id===t.id,a=t.k==='out'?WHG:llOf(t.co),b=t.k==='out'?llOf(t.co):WHG,p=[a[0]+(b[0]-a[0])*t.p,a[1]+(b[1]-a[1])*t.p];
+  L.polyline([a,b],{color:TCOL[t.k],weight:on?4:3,dashArray:'8 6',opacity:on?1:.75,interactive:false}).addTo(LLAY);
+  const m=L.marker(p,{icon:divI(`<span style="background:${TCOL[t.k]}"><svg viewBox="-8 -6 16 12" width=18 height=14>${TRK}</svg></span>`,'ltruck'+(on?' sel':''),30),zIndexOffset:1000}).addTo(LLAY);
+  m.bindTooltip(`${t.k==='out'?'Expedición':'Llegada'} ${t.id} · ${esc(t.co.n)} · llega ${etaTxt(t.eta)}`,{direction:'top',offset:[0,-14]});m.on('click',()=>mapSelect({t:'trip',id:t.id}));m._ab=[a,b];LTRK[t.id]=m});
+ cos.filter(vis).forEach(x=>{const on=sel.t==='co'&&sel.id===x.c.id,sz=Math.round(22+Math.min(14,Math.sqrt(x.w)*3));
+  const m=L.marker(llOf(x.c),{icon:L.divIcon({className:'lic lpin'+(on?' sel':''),iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<span style="background:${MCOL[x.c.t]}">${x.w||''}</span><em>${esc(x.c.n.replace(/ (S\.A\.|S\.L\.|S\.C\.A\.)$/,''))}</em>`}),zIndexOffset:on?900:x.w}).addTo(LLAY);
+  m.bindTooltip(`<b>${esc(x.c.n)}</b><br>${CTYPE[x.c.t]} · ${esc(x.c.c)}`,{direction:'top',offset:[0,-sz/2]});m.on('click',()=>mapSelect({t:'co',id:x.c.id}))});
+ const w=L.marker(WHG,{icon:L.divIcon({className:'lic lwh'+(sel.t==='wh'?' sel':''),iconSize:[34,34],iconAnchor:[17,17],html:`<span>${ic('pal')}</span><em>Almacén MAD-01</em>`}),zIndexOffset:2000}).addTo(LLAY);
+ w.bindTooltip('<b>Nuestro almacén</b><br>MAD-01 · Getafe',{direction:'top',offset:[0,-18]});w.on('click',()=>mapSelect({t:'wh'}))}
+function mapSelect(sel){if(MMOVED)return;S.ui.msel=sel&&sel.t?sel:null;save();const p=$('#mpanel');if(p)p.innerHTML=mapPanel();mapLayers();
+ if(sel&&sel.t&&mapLive()){const ll=sel.t==='co'?llOf(S.co.find(c=>c.id===sel.id)):sel.t==='wh'?WHG:(LTRK[sel.id]&&LTRK[sel.id].getLatLng());if(ll&&!LMAP.getBounds().pad(-0.15).contains(ll))LMAP.panTo(ll)}
+ if(sel&&sel.t&&innerWidth<980)setTimeout(()=>$('#mpanel')?.scrollIntoView({behavior:'smooth',block:'start'}),50)}
+
 /* ================= INTEGRACIÓN CON EL SGA ================= */
 const SGAS=['API REST genérica','SAP EWM','SAP S/4HANA (gestión de almacenes)','Microsoft Dynamics 365','Oracle WMS Cloud','Odoo Inventario','Manhattan Active WM','SGA propio / desarrollo a medida'];
 const DIRS={in:'SGA → Paletrack',out:'Paletrack → SGA',both:'En los dos sentidos',own:'Solo Paletrack'};
@@ -1405,9 +1598,9 @@ function scanClick(a,b){switch(a){
  }return false}
 
 /* ---------------- render ---------------- */
-const NAV=[['g','Operativa diaria'],['inicio','Inicio','home'],['terminal','Terminal de escaneo','scan'],['recepciones','Recepciones','inb'],['movimientos','Movimientos','mov'],['expediciones','Expediciones','truck'],['palets','Stock de palets','box'],['plano','Plano del almacén','map'],['g','Control'],['incidencias','Incidencias','alert'],['inventario','Inventario cíclico','inv'],['g','Palets vacíos (envases)'],['envases','Parque de palets','pal'],['cuenta','Cuenta por empresa','doc'],['g','Administración'],['usuarios','Usuarios y permisos','user'],['integracion','Integración con SGA','link'],['g','Datos maestros y ayuda'],['empresas','Empresas','bld'],['productos','Contenido','tag'],['acerca','Cómo funciona','info']];
+const NAV=[['g','Operativa diaria'],['inicio','Inicio','home'],['terminal','Terminal de escaneo','scan'],['recepciones','Recepciones','inb'],['movimientos','Movimientos','mov'],['expediciones','Expediciones','truck'],['palets','Stock de palets','box'],['plano','Plano del almacén','map'],['mapa','Mapa en directo','pin'],['g','Control'],['incidencias','Incidencias','alert'],['inventario','Inventario cíclico','inv'],['g','Palets vacíos (envases)'],['envases','Parque de palets','pal'],['cuenta','Cuenta por empresa','doc'],['g','Administración'],['usuarios','Usuarios y permisos','user'],['integracion','Integración con SGA','link'],['g','Datos maestros y ayuda'],['empresas','Empresas','bld'],['productos','Contenido','tag'],['acerca','Cómo funciona','info']];
 function route(){const h=decodeURIComponent(location.hash.slice(1))||(CUR()?homeOf(CUR()):'inicio');for(const p of ['palet-','inc-','rec-','exp-','empresa-','usuario-'])if(h.startsWith(p))return[p.slice(0,-1),p==='inc-'?'INC-'+h.slice(4):h.slice(p.length)];return[h,null]}
-const PAGES={inicio:pInicio,palets:pPalets,palet:pPalet,plano:pPlano,recepciones:pRecs,rec:pRec,'nueva-recepcion':pNewRec,expediciones:pShps,exp:pShp,'nueva-expedicion':pNewShp,movimientos:pMov,incidencias:pIncs,inc:pInc,inventario:pInv,recuento:pRecu,cuenta:pCuenta,envases:pEnv,terminal:pTerm,usuarios:pUsers,usuario:pUser,integracion:pInteg,sinpermiso:pNoPerm,empresas:pEmpresas,empresa:pEmpresa,productos:pProd,acerca:pAcerca};
+const PAGES={inicio:pInicio,palets:pPalets,palet:pPalet,plano:pPlano,mapa:pMapa,recepciones:pRecs,rec:pRec,'nueva-recepcion':pNewRec,expediciones:pShps,exp:pShp,'nueva-expedicion':pNewShp,movimientos:pMov,incidencias:pIncs,inc:pInc,inventario:pInv,recuento:pRecu,cuenta:pCuenta,envases:pEnv,terminal:pTerm,usuarios:pUsers,usuario:pUser,integracion:pInteg,sinpermiso:pNoPerm,empresas:pEmpresas,empresa:pEmpresa,productos:pProd,acerca:pAcerca};
 const NAVOF={usuario:'usuarios',palet:'palets',inc:'incidencias',recuento:'inventario',rec:'recepciones','nueva-recepcion':'recepciones',exp:'expediciones','nueva-expedicion':'expediciones',empresa:'empresas'};
 function render(){if(S.tk&&tkSweep())save();if(!CUR()){$('#view').innerHTML='';$('#side').innerHTML='';showLogin();return}
  const ae=document.activeElement,fid=ae&&ae.id&&$('#view').contains(ae)?ae.id:null,fnl=ae&&(ae.dataset||{}).nl,fnr=ae&&(ae.dataset||{}).nr,fnx=ae&&(ae.dataset||{}).nx,ss=ae&&'selectionStart'in ae?(()=>{try{return ae.selectionStart}catch(e){return null}})():null;
@@ -1433,7 +1626,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');
  if(!e.target.closest('.gs'))$('#sug').hidden=true;if(!e.target.closest('#pop')&&!e.target.closest('#av'))$('#pop').hidden=true;
  if(e.target.closest('#side a'))closeMenu();
  if(!b)return;if(b.closest('#sug'))$('#sug').hidden=true;const a=b.dataset.act,id=b.dataset.id,p=id?P(id):null;
- if(envClick(a,b))return;if(scanClick(a,b))return;if(userClick(a,b))return;if(integClick(a,b))return;
+ if(mapClick(a,b))return;if(envClick(a,b))return;if(scanClick(a,b))return;if(userClick(a,b))return;if(integClick(a,b))return;
  switch(a){
  case'menu':{const s=$('#side');s.classList.toggle('open');$('#scrim').hidden=!s.classList.contains('open');break}
  case'nav':location.hash=b.dataset.h;break;
@@ -1576,7 +1769,7 @@ function search(v){const sg=$('#sug'),q=v.trim();if(q.length<2){sg.hidden=true;r
  const ic2=S.inc.filter(i=>i.id.includes(Q)).slice(0,3);if(ic2.length)G.push(['Incidencias',ic2.map(i=>`<button data-act=gsr data-h="inc-${i.id.slice(4)}"><span><b class=mono>${i.id}</b><small>${esc(prod(i.sku).n)} · ${i.loc}</small></span>${ichip(i)}</button>`)]);
  sg.innerHTML=G.length?G.map(([t,a])=>`<h4>${t}</h4>${a.join('')}`).join(''):'<p style="padding:14px;margin:0" class=mute>Sin resultados. Prueba con dígitos del SSCC, una ubicación (B-07-02), un albarán, una matrícula, una empresa o un lote.</p>';sg.hidden=false}
 $('#gq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('#sug button');if(b){e.target.blur();b.click()}}if(e.key==='ArrowDown'){const b=$('#sug button');b&&(e.preventDefault(),b.focus())}});
-S=load()||seed();if(!S.tk){S.tk=[];S.tkN=1;S.cfg={sim:1};const by='M. Ruiz',ps=S.pallets.filter(p=>isLive(p)&&p.st==='pending').slice(0,2);ps.forEach(p=>{const d=suggest(p);if(d)Object.assign(tkNew({ty:'mov',pid:p.id,to:d}),{by,t:now()-40*60000})});const i=S.inc.find(x=>x.state==='abierta');if(i)i.cands.filter(l=>!i.chk.includes(l)).slice(0,2).forEach(l=>Object.assign(tkNew({ty:'rev',inc:i.id,pid:i.pid,loc:l}),{by,t:now()-25*60000}));save()}S.cfg=S.cfg||{sim:1};S.ui=S.ui||{op:0};S.ui.seen=S.ui.seen||{};
+S=load()||seed();if(!S.tk){S.tk=[];S.tkN=1;S.cfg={sim:1};const by='M. Ruiz',ps=S.pallets.filter(p=>isLive(p)&&p.st==='pending').slice(0,2);ps.forEach(p=>{const d=suggest(p);if(d)Object.assign(tkNew({ty:'mov',pid:p.id,to:d}),{by,t:now()-40*60000})});const i=S.inc.find(x=>x.state==='abierta');if(i)i.cands.filter(l=>!i.chk.includes(l)).slice(0,2).forEach(l=>Object.assign(tkNew({ty:'rev',inc:i.id,pid:i.pid,loc:l}),{by,t:now()-25*60000}));save()}S.cfg=S.cfg||{sim:1};if(!S.mapInit){const T0=now(),c=[...S.shp].sort((a,b)=>b.t-a.t).slice(0,10).map(x=>{const co=S.co.find(y=>y.id===x.co);return{x,d:co&&GEO[co.c]?tripMs(kmG(WHG,geoOf(co))):0}}).sort((a,b)=>b.d-a.d).slice(0,2);c.forEach(({x,d},k)=>{if(!d)return;const nt=Math.round(T0-d*(k?.55:.25));x.pal.map(P).filter(Boolean).forEach(p=>{p.out=nt;p.seen=Math.min(p.seen||nt,nt);p.hist.forEach(h=>{if(h.k==='EXP'&&String(h.to).startsWith(x.id))h.t=nt})});S.led.forEach(e=>{if(e.doc===x.id)e.t=nt});x.t=nt});S.shp.sort((a,b)=>a.t-b.t);S.mapInit=1;save()}S.ui=S.ui||{op:0};S.ui.seen=S.ui.seen||{};
 addEventListener('hashchange',()=>{dclose();render()});
 render();
 
