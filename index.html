@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paletrack · Control de palets</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sistema de gestión empresarial: sobrio, ordenado, cada dato en su sitio.
    IDEA: una aplicación tipo ERP (estilo Fiori): menú lateral, listas con filtros, fichas de objeto y diálogos.
@@ -422,6 +422,39 @@ pre.code{margin:0;background:light-dark(#0f1b28,#0b1117);color:#d6e2ef;border-ra
 
 .lpnow figcaption+svg{margin-bottom:2px}.lpnow{max-width:520px}
 @media(max-width:900px){.lplang{margin-left:auto}}
+/* entrada v3: suelo de almacén + etiqueta */
+#login.login{background:#eceef1}
+.lx{--ink:#1c2229;--mid:#4b5662;--soft:#6f7a86;--yel:#f2c230;--blue:#2f5d9b;color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif}
+.lxw{max-width:1200px;margin:0 auto;padding:0 32px}
+.lxbar{background:#eceef1}.lxbar .lxw{display:flex;align-items:center;justify-content:space-between;height:64px}
+.lxlogo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 22px "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}
+.lxsite{font-size:14px;color:var(--soft)}
+.lxhero{padding:28px 0 56px}.lxgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start}
+.lxleft h1{font:600 clamp(40px,5.4vw,68px)/.98 "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:-.005em;max-width:17ch;margin:6px 0 16px}
+.lxlead{font-size:17px;line-height:1.6;color:var(--mid);max-width:54ch;margin:0 0 28px}
+.lxplan{margin:0}.lxplan svg{display:block;width:100%;max-width:600px;height:auto;border-radius:4px}
+.lxa{font:700 30px "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;fill:#1c2229;fill-opacity:.28;text-anchor:middle}.lxd{font:600 11px "IBM Plex Sans",sans-serif;fill:#4b5662;text-anchor:middle}
+.lxhl{stroke:#1c2229;stroke-width:2.5;animation:lxp 1.1s ease-in-out 4}
+@keyframes lxp{50%{stroke:#f2c230;stroke-width:4}}
+@media(prefers-reduced-motion:reduce){.lxhl{animation:none}}
+.lxplan figcaption{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:14px;color:var(--mid);max-width:640px}.lxplan b{color:var(--ink)}
+.lxcard{background:#fff;border:2px solid var(--ink);border-radius:3px;padding:0 22px 18px;display:grid;gap:14px;position:sticky;top:20px}
+.lxcardtop{display:flex;justify-content:space-between;align-items:baseline;margin:0 -22px;padding:12px 22px;border-bottom:2px solid var(--ink);font:600 20px "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif}.lxcardtop span{font-size:15px;color:var(--soft)}
+.lxcard .fld input{border-radius:2px;border-color:#b9c0c8;min-height:44px}.lxcard .fld input:focus{outline:3px solid var(--yel);outline-offset:0;border-color:var(--ink)}
+.lxgo{min-height:48px;border:0;border-radius:2px;background:var(--ink);color:#fff;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer}.lxgo:hover{background:#2c3540}.lxgo:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.lxhelp{font-size:13px;line-height:1.5;color:var(--soft);margin:0}
+.lxcard .ldemo{border-top:1px solid #dde1e6;padding-top:10px}.lxcard .ldemo summary{color:var(--blue);font-weight:600}
+.lxbc{border-top:2px solid var(--ink);margin:4px -22px 0;padding:12px 22px 0;display:flex;justify-content:center}.lxbc svg{height:52px;width:auto;max-width:100%}
+.lxflow{background:#fff;padding:56px 0}.lxflow h2,.lxroles h3{font:600 32px "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;margin:0 0 28px}
+.lxflow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative;counter-reset:s}
+.lxflow ol::before{content:"";position:absolute;left:0;right:0;top:11px;height:4px;background:var(--yel)}
+.lxflow li{counter-increment:s;position:relative;padding:40px 24px 0 0;display:grid;gap:6px}
+.lxflow li::before{content:counter(s);position:absolute;top:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 14px "IBM Plex Sans",sans-serif}
+.lxflow b{font:600 22px "Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif}.lxflow span{color:var(--mid);font-size:15px;line-height:1.55}
+.lxroles{background:#fff;border-top:1px solid #e3e6ea;padding:44px 0 56px}.lxr3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.lxroles h3{font-size:24px;margin-bottom:8px}.lxroles p{color:var(--mid);font-size:15px;line-height:1.55;margin:0}
+.lxfoot{background:var(--ink);color:#aab3bd}.lxfoot .lxw{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:20px;padding-bottom:26px;font-size:13px}
+@media(max-width:920px){.lxgrid{grid-template-columns:minmax(0,1fr);gap:28px}.lxcard{order:-1;position:static}.lxw{padding:0 18px}.lxsite{display:none}.lxflow ol{grid-template-columns:minmax(0,1fr);gap:22px}.lxflow ol::before{left:11px;right:auto;top:0;bottom:0;width:4px;height:auto}.lxflow li{padding:0 0 0 44px}.lxr3{grid-template-columns:minmax(0,1fr);gap:24px}.lxhero{padding-top:12px}}
+.lxcard .btn.icon{color:#1c2229;border-color:#b9c0c8;border-radius:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.dataset.l??h.textContent):''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -1240,43 +1273,39 @@ function seedUsers(st,r,T){const ri=(a,b)=>a+Math.floor(r()*(b-a+1));
  for(let i=0;i<70;i++){const u=r()<.5?'J. Ortega':'L. Sanz',m=msgs[r()<.88?ri(0,2):ri(3,4)];st.scans.push({t:T-r()*6*DAY,u,ok:m[0],m:m[1],mode:'mov'})}st.scans.sort((a,b)=>a.t-b.t)}
 /* ----- web de presentación + inicio de sesión ----- */
 const HERO=`<svg viewBox="0 0 520 300" role="img" aria-label="Plano de almacén con un palet localizado"><defs><linearGradient id=hg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#e8f1fd"/><stop offset=1 stop-color="#f6f8fb"/></linearGradient></defs><rect width=520 height=300 rx=18 fill="url(#hg)"/>${[0,1,2,3].map(a=>`<g transform="translate(28 ${30+a*66})"><text x=0 y=24 font-size=13 font-weight=700 fill="#5b6b7c" font-family="IBM Plex Sans">${'ABCD'[a]}</text>${Array.from({length:12},(_,i)=>{const k=(a*12+i)*37%11;const c=k<2?'#f2f4f7':k===3&&a===1?'#f2a316':k===7&&a===2?'#d81b1b':'#4a7096';return`<rect x=${22+i*36} y=4 width=32 height=14 rx=3 fill="${c}"/><rect x=${22+i*36} y=22 width=32 height=14 rx=3 fill="${(k*3)%5<1?'#f2f4f7':'#4a7096'}" opacity=".85"/>`}).join('')}<rect x=22 y=42 width=428 height=6 rx=3 fill="#dde5ee"/></g>`).join('')}<g transform="translate(330 150)"><rect x=-4 y=-4 width=40 height=22 rx=5 fill="none" stroke="#0064d9" stroke-width="3"/><path d="M16 22 L16 58" stroke="#0064d9" stroke-width="2" stroke-dasharray="4 4"/><rect x=-38 y=58 width=110 height=42 rx=10 fill="#fff" stroke="#c9d6e4"/><text x=-26 y=76 font-size=11 fill="#5b6b7c" font-family="IBM Plex Sans">Palet 1042063</text><text x=-26 y=92 font-size=13 font-weight=700 fill="#1d2d3e" font-family="IBM Plex Mono">C-15-02</text></g></svg>`;
-function lpPlan(){const O=occ(),cw=11,chh=9,g=2;let o='',y=0;
- AIS.forEach(a=>{const y0=y;['I','D'].forEach(sd=>{for(let k=1;k<=24;k++){const p=sd==='I'?2*k-1:2*k,ls=[0,1,2,3].map(v=>`${a}-${pad(p)}-${pad(v)}`).filter(c=>ALL.has(c)),ps=ls.map(c=>O.get(c)).filter(Boolean),ks=ps.map(stKey);
-   const f=ks.includes('lost')?'#d0342c':ks.filter(x=>x==='stale').length>=2?'#e8a33d':!ps.length?'#e7eaee':['#e7eaee','#b7cbe2','#7fa3cb','#4f7fb3','#2f5f96'][Math.min(4,ps.length)];o+=`<rect x=${22+(k-1)*(cw+g)} y=${y} width=${cw} height=${chh} rx=1 fill="${f}"/>`}y+=chh+g});
-  o+=`<text x=2 y=${y0+chh+4} class=lpa>${a}</text>`;y+=8});
- return`<svg viewBox="0 0 ${22+24*(cw+g)} ${y-8}" role="img" aria-label="Ocupación actual de los cuatro pasillos">${o}</svg>`}
-function landingHTML(){const e=S.ui.lerr||'',lg=S.ui.llast||'',O=occ(),inc=S.inc.filter(i=>i.state==='abierta').length,hh=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
- return`<header class=lpbar><div class=lpx><a class=lplogo href="#" data-act=lgtop><svg viewBox="0 0 32 32" width=26 height=26><rect width="32" height="32" rx="6" fill="#0a4fa8"/><path d="M7 21h18M7 25h18M9 21v4M16 21v4M23 21v4" stroke="#fff" stroke-width="2"/><rect x="9" y="8" width="14" height="10" rx="1" fill="#fff"/></svg><b>Paletrack</b><span>Almacén MAD-01 · Getafe</span></a>
- <nav><a href="#" data-act=lgsec data-s=lp-mod>Módulos</a><a href="#" data-act=lgsec data-s=lp-int>Integración</a><a href="#" data-act=lgsec data-s=lp-req>Requisitos</a></nav><span class=lplang>ES</span></div></header>
- <main class=lpmain><div class=lpx>
- <section class=lphero><div class=lpintro><p class=lpk>Gestión de ubicaciones y envases</p><h1>Control de palets del almacén MAD-01</h1>
- <p class=lplead>Ubicación de cada unidad de carga por escaneo, tareas para la PDA, búsqueda de palets no localizados y cuenta de palets con transportistas. Funciona como módulo del SGA del almacén.</p>
- <figure class=lpnow><figcaption><span>Ocupación ahora</span><time>actualizado ${hh}</time></figcaption>${lpPlan()}
- <dl><div><dt>Huecos ocupados</dt><dd>${O.size} / ${RACK.length}</dd></div><div><dt>Incidencias abiertas</dt><dd>${inc}</dd></div><div><dt>Tareas en la PDA</dt><dd>${(S.tk||[]).filter(t=>t.st==='pend').length}</dd></div></dl>
- <p class=lpleg><span><i style="background:#2f5f96"></i>Muy ocupado</span><span><i style="background:#b7cbe2"></i>Poco ocupado</span><span><i style="background:#e7eaee;border:1px solid #cfd5dc"></i>Libre</span><span><i style="background:#e8a33d"></i>Varios sin verificar</span><span><i style="background:#d0342c"></i>Palet no localizado</span></p></figure></div>
- <form class=lpcard data-form=login autocomplete=on aria-label="Iniciar sesión"><h2>Iniciar sesión</h2>
+function lxPlan(hl){const O=occ(),RC=34,LN=46,GP=14,CH=8,CG=2,TOP=14,BW=2*RC+LN,H=TOP+24*(CH+CG);let o='';
+ const X=i=>20+i*(BW+GP);
+ o+=`<rect x=0 y=0 width=540 height=${H+64} fill="#d5d9de"/>`;
+ AIS.forEach((a,i)=>{const x=X(i),lx=x+RC;
+  o+=`<rect x=${lx} y=${TOP-6} width=${LN} height=${24*(CH+CG)+8} fill="#dfe2e6"/><line x1=${lx+3} y1=${TOP-6} x2=${lx+3} y2=${H+2} stroke="#f2c230" stroke-width=2.5 /><line x1=${lx+LN-3} y1=${TOP-6} x2=${lx+LN-3} y2=${H+2} stroke="#f2c230" stroke-width=2.5 />`;
+  o+=`<text x=${lx+LN/2} y=${H-8} class=lxa>${a}</text>`;
+  ['I','D'].forEach(sd=>{const cx=sd==='I'?x:lx+LN;for(let k=1;k<=24;k++){const p=sd==='I'?2*k-1:2*k,ls=[0,1,2,3].map(v=>`${a}-${pad(p)}-${pad(v)}`).filter(c=>ALL.has(c)),ps=ls.map(c=>O.get(c)).filter(Boolean),ks=ps.map(stKey),y=TOP+(24-k)*(CH+CG);
+   const f=ks.includes('lost')?'#c8372d':ks.filter(z=>z==='stale').length>=2?'#e39a2c':['#eef0f2','#b9cbe0','#86a6c9','#5482b4','#2f5d9b'][Math.min(4,ps.length)];
+   const on=hl&&ls.includes(hl);o+=`<rect x=${cx+1} y=${y} width=${RC-2} height=${CH} fill="${f}"${on?' class=lxhl':''}><title>${a}-${pad(p)} · ${ps.length} de ${ls.length} niveles ocupados</title></rect>`}})});
+ const dy=H+18;o+=`<rect x=0 y=${dy-6} width=540 height=52 fill="#c9ced4"/>`;
+ for(let d=0;d<6;d++){const x=36+d*82;o+=`<rect x=${x} y=${dy+22} width=56 height=8 fill="#1c2229"/><text x=${x+28} y=${dy+14} class=lxd>Muelle ${d+1}</text>`}
+ return`<svg viewBox="0 0 540 ${H+64}" role="img" aria-label="Vista en planta de los cuatro pasillos con la ocupación actual">${o}</svg>`}
+function landingHTML(){const e=S.ui.lerr||'',lg=S.ui.llast||'',O=occ(),inc=S.inc.filter(i=>i.state==='abierta').length;
+ const mv=allEv().find(x=>(x.k==='UBI'||x.k==='TRA')&&isRack(x.to)),hl=mv&&mv.to;
+ return`<div class=lx><header class=lxbar><div class=lxw><a class=lxlogo href="#" data-act=lgtop><svg viewBox="0 0 32 32" width=28 height=28><rect width="32" height="32" rx="5" fill="#1c2229"/><path d="M7 21h18M7 25h18M9 21v4M16 21v4M23 21v4" stroke="#f2c230" stroke-width="2"/><rect x="9" y="8" width="14" height="10" rx="1" fill="#fff"/></svg>Paletrack</a><span class=lxsite>Almacén MAD-01, Getafe</span></div></header>
+ <section class=lxhero><div class="lxw lxgrid">
+ <div class=lxleft><h1>Control de palets del almacén MAD-01</h1><p class=lxlead>Dónde está cada palet, quién lo movió y qué falta por ubicar o expedir. Todo se confirma escaneando la etiqueta del palet y la del hueco.</p>
+ <figure class=lxplan>${lxPlan(hl)}<figcaption><span><b>${O.size}</b> de ${RACK.length} huecos ocupados</span><span><b>${inc}</b> palet${inc===1?'':'s'} sin localizar</span>${mv?`<span>Último movimiento: palet ${sh(mv.id)} a <b>${mv.to}</b>, ${ago(mv.t).toLowerCase()}</span>`:''}</figcaption></figure></div>
+ <form class=lxcard data-form=login autocomplete=on aria-label="Iniciar sesión"><div class=lxcardtop><b>Acceso del personal</b><span>MAD-01</span></div>
  <label class=fld><span>Usuario</span><input id=lgu name=username autocomplete=username autocapitalize=none spellcheck=false value="${esc(lg)}" required></label>
  <label class=fld><span>Contraseña</span><div class=lpw><input id=lgp name=password type=password autocomplete=current-password required><button type=button class="btn icon" data-act=lgeye aria-label="Mostrar contraseña">${ic('eye')}</button></div></label>
  <label class=lrem><input type=checkbox id=lgrem ${S.ui.lrem?'checked':''}> Mantener la sesión iniciada</label>
- <div id=lgmsg>${e?ms('err',esc(e)):''}</div><button class="btn pri lpgo">Entrar</button>
- <p class=lphelp>Las cuentas las crea el administrador del almacén. Según los permisos de tu usuario entrarás al programa o directamente a la PDA.</p>
- <details class=ldemo><summary>Cuentas de prueba</summary><table><tbody><tr><td>Administrador</td><td class=mono>admin</td><td class=mono>Paletrack2026</td></tr><tr><td>Jefa de almacén</td><td class=mono>mruiz</td><td class=mono>1234</td></tr><tr><td>Recepción</td><td class=mono>cmolina</td><td class=mono>1234</td></tr><tr><td>Control de stock</td><td class=mono>aperez</td><td class=mono>1234</td></tr><tr><td>Operario (PDA)</td><td class=mono>jortega</td><td class=mono>1234</td></tr></tbody></table><p class="sm mute">Ojo con las mayúsculas: <b>P</b>aletrack2026. Si alguien cambió una contraseña en este navegador: <button type=button class="btn ghost" data-act=lgresetu style="padding:2px 6px;min-height:0">restablecer las cuentas de prueba</button></p></details></form></section>
- <section class=lpsec id=lp-mod><h2>Módulos</h2><dl class=lpdl>
-  <div><dt>Ubicaciones</dt><dd>Plano real de 4 pasillos, rack par e impar, 4 niveles y 720 huecos, en 2D y en 3D. Cada hueco lleva su etiqueta de código de barras.</dd></div>
-  <div><dt>Recepción y expedición</dt><dd>Remitente o destinatario, transportista, matrícula y albarán. Etiqueta SSCC (GS1-128) propia o del proveedor. Carga del camión confirmada palet a palet.</dd></div>
-  <div><dt>Tareas para la PDA</dt><dd>La oficina ordena ubicar, trasladar, verificar o buscar. El operario lo hace escaneando el palet y el hueco; sin lectura no se da nada por hecho.</dd></div>
-  <div><dt>Palets no localizados</dt><dd>Incidencia automática, plan de búsqueda por cercanía y corrección de la ubicación al escanear el palet donde aparezca.</dd></div>
-  <div><dt>Envases</dt><dd>Palets EUR, americanos, medios, de plástico (GRAI), CHEP y LPR. Inspección, coste medio y saldo con cada empresa.</dd></div>
-  <div><dt>Seguimiento fuera del almacén</dt><dd>Mapa con camiones en ruta, clientes y proveedores, y cuántos palets nuestros tiene cada uno.</dd></div></dl></section>
- <section class=lpsec id=lp-int><h2>Integración con el SGA</h2><div class=lpcols><p>Paletrack no sustituye al sistema de gestión del almacén. El SGA sigue llevando pedidos, clientes e inventario; Paletrack recibe sus avisos de llegada y pedidos, genera las tareas físicas y le devuelve cada movimiento confirmado.</p>
-  <ol class=lpflow><li><b>SGA</b><span>avisos de llegada y pedidos</span></li><li><b>Paletrack</b><span>tareas de ubicación, carga y verificación</span></li><li><b>PDA</b><span>lectura del palet y del hueco</span></li><li><b>SGA</b><span>palet ubicado, expedido o bloqueado</span></li></ol></div></section>
- <section class=lpsec id=lp-req><h2>Requisitos</h2><table class=lptab><tbody>
-  <tr><th>Puesto de oficina</th><td>Navegador actualizado (Chrome, Edge, Safari o Firefox). No requiere instalación.</td></tr>
-  <tr><th>PDA</th><td>Terminal Android con lector en modo teclado, o un móvil con cámara.</td></tr>
-  <tr><th>Etiquetas</th><td>GS1-128 para palets (SSCC) y Code 128 para huecos. Impresora térmica de 100 × 150 mm.</td></tr>
-  <tr><th>Conexión</th><td>Necesaria para el mapa y la vista 3D. El resto funciona en el propio navegador.</td></tr></tbody></table></section>
- </div></main>
- <footer class=lpfoot><div class=lpx><span>Paletrack 8.2</span><span>Proyecto de Servicios y Digitalización de los Sistemas de Transporte · Florida Grup Educatiu</span><span>Datos de demostración</span></div></footer>`}
+ <div id=lgmsg>${e?ms('err',esc(e)):''}</div><button class=lxgo>Entrar</button>
+ <p class=lxhelp>Tu usuario lo crea el administrador. Según tus permisos entrarás al programa o directamente a la PDA.</p>
+ <details class=ldemo><summary>Cuentas de prueba</summary><table><tbody><tr><td>Administrador</td><td class=mono>admin</td><td class=mono>Paletrack2026</td></tr><tr><td>Jefa de almacén</td><td class=mono>mruiz</td><td class=mono>1234</td></tr><tr><td>Recepción</td><td class=mono>cmolina</td><td class=mono>1234</td></tr><tr><td>Control de stock</td><td class=mono>aperez</td><td class=mono>1234</td></tr><tr><td>Operario (PDA)</td><td class=mono>jortega</td><td class=mono>1234</td></tr></tbody></table><p class="sm mute">La contraseña del administrador empieza por P mayúscula. Si alguien la cambió en este navegador, <button type=button class="btn ghost" data-act=lgresetu style="padding:2px 6px;min-height:0">restablece las cuentas de prueba</button>.</p></details>
+ <div class=lxbc>${barcodeB('PALETRACK')}</div></form></div></section>
+ <section class=lxflow><div class=lxw><h2>Un palet, de la llegada a la salida</h2><ol>
+  <li><b>Recibir</b><span>Se registra el camión y cada palet lleva su etiqueta SSCC.</span></li>
+  <li><b>Ubicar</b><span>El carretillero escanea el palet y el hueco donde lo deja.</span></li>
+  <li><b>Controlar</b><span>Lo que lleva días sin escanearse se verifica; lo que falta, se busca.</span></li>
+  <li><b>Expedir</b><span>Cada palet se escanea al subir al camión y queda en el albarán.</span></li></ol></div></section>
+ <section class=lxroles><div class="lxw lxr3"><div><h3>En la oficina</h3><p>Recepciones, expediciones, plano del almacén, mapa de camiones e incidencias.</p></div><div><h3>En la carretilla</h3><p>La PDA o el móvil: tareas una a una, escaneando palet y hueco.</p></div><div><h3>En administración</h3><p>Usuarios, permisos y la conexión con el SGA del almacén.</p></div></div></section>
+ <footer class=lxfoot><div class=lxw><span>Paletrack 8.2</span><span>Proyecto de Servicios y Digitalización de los Sistemas de Transporte, Florida Grup Educatiu</span><span>Los datos son de demostración</span></div></footer></div>`}
 function showLogin(){const l=$('#login');l.innerHTML=landingHTML();l.hidden=false;document.body.classList.remove('pda','pda-multi');setTimeout(()=>{const u=$('#lgu');(u&&u.value?$('#lgp'):u)?.focus({preventScroll:true})},30)}
 function doLogin(){const lg=$('#lgu').value.trim().toLowerCase(),pw=$('#lgp').value,rem=$('#lgrem').checked,u=S.users.find(x=>x.login===lg);S.ui.llast=lg;S.ui.lrem=rem;
  const okp=u&&(u.h===hpw(lg,pw)||u.h===hpw(lg,pw.trim()));if(!okp){if(u)S.scans.push({t:now(),u:u.s,ok:0,m:'Intento de acceso con contraseña incorrecta',mode:'login',hide:1});S.ui.lerr='Usuario o contraseña incorrectos.';save();showLogin();setTimeout(()=>$('#lgp')?.focus(),40);return}
