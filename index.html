@@ -1580,7 +1580,7 @@ function v3Build(){const THREE=T3,el=$('#v3c');v3Dispose();const msg=$('#v3msg')
  const cam=new THREE.PerspectiveCamera(45,W/H,.1,400);
  sc.add(new THREE.HemisphereLight('#ffffff','#b9c3cf',1.6));const dl=new THREE.DirectionalLight('#ffffff',1.6);dl.position.set(30,45,-20);dl.castShadow=!small;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:1,far:120});dl.target.position.set(10,0,14);sc.add(dl,dl.target);
  const X0=-V3C.PITCH/2-2,X1=3*V3C.PITCH+V3C.PITCH/2+2,Z1=24*V3C.BW+3;
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+10,Z1+22),new THREE.MeshStandardMaterial({color:'#dfe4ea',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.set((X0+X1)/2,0,(Z1-12)/2);floor.receiveShadow=true;sc.add(floor);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(X1-X0+30,Z1+40),new THREE.MeshStandardMaterial({color:'#dfe4ea',roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.set((X0+X1)/2,0,(Z1-30)/2);floor.receiveShadow=true;sc.add(floor);
  const lineM=new THREE.MeshBasicMaterial({color:'#f2c230'});
  const lbl2=(a,b)=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(8,40,496,176,24);g.fill();g.fillStyle='#1d2d3e';g.font='700 64px IBM Plex Sans, Arial, sans-serif';g.textAlign='center';g.fillText(a,256,120);g.fillStyle='#5b6b7c';g.font='500 38px IBM Plex Sans, Arial, sans-serif';g.fillText(b,256,178);return new THREE.CanvasTexture(c)};
  const txt=(s,size,col,bg)=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');if(bg){g.fillStyle=bg;g.fillRect(0,0,512,256)}g.fillStyle=col;g.font=`700 ${size}px IBM Plex Sans, Arial, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,256,128);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
@@ -1667,7 +1667,7 @@ function v3Events(){const c=V3.r.domElement;let drag=null,moved=false,pts=new Ma
  c.addEventListener('wheel',e=>{e.preventDefault();V3.anim=null;V3.s.r=Math.min(110,Math.max(3,V3.s.r*(e.deltaY>0?1.1:1/1.1)));clearTimeout(V3.ws);V3.ws=setTimeout(v3Save,300)},{passive:false});
  new ResizeObserver(()=>{if(!V3)return;const w=V3.el.clientWidth,h=V3.el.clientHeight;if(!w||!h)return;V3.r.setSize(w,h);V3.cam.aspect=w/h;V3.cam.updateProjectionMatrix()}).observe(V3.el)}
 function v3Pan(dx,dy){const s=V3.s,k=s.r*.0016,rx=Math.cos(s.th),rz=-Math.sin(s.th),fx=-Math.sin(s.th),fz=-Math.cos(s.th);V3.t.x+=(-dx*rx+dy*fx)*k;V3.t.z+=(-dx*rz+dy*fz)*k}
-function v3View(k){const mid=1.5*V3C.PITCH;if(k==='pt')return v3Fly({x:mid,y:.55,z:-14.2},{r:13.5,th:Math.PI+.1,ph:1.27});if(k==='gen')return v3Fly({x:mid,y:1.5,z:13},{r:42,th:Math.PI+.55,ph:.95});if(k==='top')return v3Fly({x:mid,y:0,z:10},{r:44,th:Math.PI,ph:.06});
+function v3View(k){const mid=1.5*V3C.PITCH;if(k==='pt')return v3Fly({x:mid,y:.55,z:-14.2},{r:12,th:Math.PI+.06,ph:1.2});if(k==='gen')return v3Fly({x:mid,y:1.5,z:13},{r:42,th:Math.PI+.55,ph:.95});if(k==='top')return v3Fly({x:mid,y:0,z:10},{r:44,th:Math.PI,ph:.06});
  const cx=v3aisleX(k);v3Fly({x:cx,y:1.8,z:4},{r:10,th:Math.PI,ph:1.42})}
 function v3Walk(){const sel=S.ui.v3sel,a=sel&&isRack(sel)?pl(sel).a:(S.ui.v3a||'A'),cx=v3aisleX(a);S.ui.v3a=a;
  v3Fly({x:cx,y:1.8,z:-1},{r:6,th:Math.PI,ph:1.45},1200,false,{t:{x:cx,y:1.8,z:25},s:{r:6,th:Math.PI,ph:1.45},d:9000,lin:true,next:{t:{x:cx,y:3,z:24},s:{r:16,th:Math.PI+2.6,ph:1.1},d:1800}})}
