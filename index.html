@@ -585,6 +585,19 @@ pre.code{margin:0;background:light-dark(#0f1b28,#0b1117);color:#d6e2ef;border-ra
 @media(max-width:920px){.lxrole code{font-size:11.5px}.lxrole{padding:12px}}
 
 .lxchips .chip{font-family:"IBM Plex Sans",sans-serif}
+
+/* cámara en directo */
+.camov{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+.camov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camfr{position:absolute;left:6%;right:6%;top:33%;bottom:33%;border:3px solid rgba(255,255,255,.9);border-radius:12px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);pointer-events:none}
+.camfr i{position:absolute;left:4%;right:4%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 8px #ff3b30;animation:camln 1.6s ease-in-out infinite alternate}
+@keyframes camln{from{top:15%}to{top:85%}}
+@media(prefers-reduced-motion:reduce){.camfr i{animation:none}}
+.camtx{position:absolute;left:0;right:0;top:calc(33% - 48px);text-align:center;color:#fff;font:600 16px "IBM Plex Sans",sans-serif;margin:0;text-shadow:0 1px 3px #000}
+.cambar{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;padding:0 16px}
+.cambar .btn{min-height:48px;padding:0 20px;font-size:16px}
+
+.camb{min-height:52px;font-size:16px;justify-content:center;width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.dataset.l??h.textContent):''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -932,6 +945,7 @@ function helpHTML(){const[pg]=route(),g=GUIDES[GKEY[pg]||pg]||GUIDES.inicio;
 function helpOpen(){const h=$('#helpp');h.innerHTML=helpHTML();h.hidden=false;$('#helpbtn').setAttribute('aria-expanded','true');h.querySelector('button').focus()}
 function helpClose(){const h=$('#helpp');if(h){h.hidden=true;$('#helpbtn')?.setAttribute('aria-expanded','false')}}
 addEventListener('resize',()=>{if(TOUR)tourShow()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&LIVE)liveStop()});
 
 /* ---------------- páginas ---------------- */
 let TILES=[];
@@ -2011,8 +2025,25 @@ async function decodeFile(file){let img;try{img=await createImageBitmap(file)}ca
   for(const[cx,cy,cw,ch]of crops){const c=document.createElement('canvas');c.width=Math.round(base.width*cw);c.height=Math.round(base.height*ch);c.getContext('2d').drawImage(base,Math.round(base.width*cx),Math.round(base.height*cy),c.width,c.height,0,0,c.width,c.height);
    const src=new Z.HTMLCanvasElementLuminanceSource(c);for(const B of [Z.HybridBinarizer,Z.GlobalHistogramBinarizer]){try{const rd=new Z.MultiFormatReader();rd.setHints(hints);return rd.decode(new Z.BinaryBitmap(new B(src))).getText()}catch(e){}}}}
  throw new Error('No se ha encontrado ningún código de barras en la foto. Acércate, enfoca y que el código salga entero y recto.')}
-let SCANCB=null;function photoScan(cb){SCANCB=cb;const f=$('#scanfile');f.value='';f.click()}
+let SCANCB=null,LIVE=null;function photoPick(cb){SCANCB=cb;const f=$('#scanfile');f.value='';f.click()}
+function liveStop(){if(!LIVE)return;try{LIVE.rd&&LIVE.rd.reset()}catch(e){}try{LIVE.st&&LIVE.st.getTracks().forEach(t=>t.stop())}catch(e){}LIVE.ov.remove();LIVE=null}
+async function photoScan(cb){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.isSecureContext)return photoPick(cb);
+ liveStop();const ov=document.createElement('div');ov.className='camov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Escanear con la cámara');
+ ov.innerHTML=`<video playsinline muted autoplay></video><div class=camfr><i></i></div><p class=camtx>Apunta al código de barras. Se lee solo.</p><div class=cambar><button type=button class="btn" data-cam=photo>${ic('cam')} Hacer una foto</button><button type=button class="btn p" data-cam=close>Cerrar</button></div>`;
+ document.body.appendChild(ov);LIVE={ov};const v=ov.querySelector('video');let done=false;
+ const hit=txt=>{if(done)return;done=true;beep(1);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}liveStop();cb(txt)};
+ ov.addEventListener('click',e=>{const b=e.target.closest('[data-cam]');if(!b)return;if(b.dataset.cam==='close')liveStop();else{liveStop();photoPick(cb)}});
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});if(!LIVE){st.getTracks().forEach(t=>t.stop());return}LIVE.st=st;v.srcObject=st;await v.play().catch(()=>{});
+  try{const tr=st.getVideoTracks()[0],cp=tr.getCapabilities&&tr.getCapabilities();if(cp&&cp.focusMode&&cp.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch(e){}
+  if('BarcodeDetector'in window){let bd=null;try{const f=await BarcodeDetector.getSupportedFormats();bd=new BarcodeDetector({formats:['code_128','qr_code','data_matrix','ean_13'].filter(x=>f.includes(x))})}catch(e){bd=null}
+   if(bd){const loop=async()=>{if(!LIVE||done)return;try{if(v.readyState>=2){const r=await bd.detect(v);if(r.length)return hit(r[0].rawValue)}}catch(e){}setTimeout(loop,120)};loop();return}}
+  const Z=await loadZX();if(!LIVE)return;const hints=new Map();hints.set(Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.CODE_128,Z.BarcodeFormat.QR_CODE,Z.BarcodeFormat.DATA_MATRIX,Z.BarcodeFormat.EAN_13]);hints.set(Z.DecodeHintType.TRY_HARDER,true);
+  const c=document.createElement('canvas'),cx=c.getContext('2d',{willReadFrequently:true});
+  const loop=()=>{if(!LIVE||done)return;try{if(v.readyState>=2&&v.videoWidth){const w=v.videoWidth,h=v.videoHeight,cw=Math.round(w*.9),ch=Math.round(h*.5);c.width=cw;c.height=ch;cx.drawImage(v,(w-cw)/2,(h-ch)/2,cw,ch,0,0,cw,ch);
+   const src=new Z.HTMLCanvasElementLuminanceSource(c);const mr=new Z.MultiFormatReader();mr.setHints(hints);try{return hit(mr.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(src))).getText())}catch(e){}}}catch(e){}setTimeout(loop,140)};loop()}
+ catch(e){liveStop();toast(e&&e.name==='NotAllowedError'?'Sin permiso para la cámara: usa «Hacer una foto» o permite la cámara en el navegador.':'No se puede abrir la cámara aquí: hazle una foto al código.');photoPick(cb)}}
 function beep(ok){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=beep.c||(beep.c=new A()),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?1320:220;g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.09:.25))}catch(e){}}
+const camBig=()=>`<button type=button class="btn pri camb" data-act=photo data-target="#tin">${ic('cam')}Escanear con la cámara</button>`;
 const photoBtn=t=>`<button type=button class="btn icon" data-act=photo data-target="${t}" title="Leer el código con la cámara del móvil o desde una foto" aria-label="Leer código desde foto">${ic('cam')}</button>`;
 /* acción global: lo que se escanee fuera de un formulario abre su ficha */
 function openScanned(raw){if(!CUR())return false;const c=classify(raw);if(c.t==='pal'){beep(1);location.hash='palet-'+c.p.id;return true}if(c.t==='asset'){beep(1);dAsset(c.a.id);return true}if(c.t==='loc'){beep(1);S.ui.pl=Object.assign(S.ui.pl||{hi:'',sku:''},{v:isRack(c.l)?c.l[0]:'Z',sel:isRack(c.l)?c.l:null});S.ui.scrollSel=true;location.hash==='#plano'?render():location.hash='plano';return true}beep(0);toast(c.e||'Código no reconocido');return false}
@@ -2033,13 +2064,13 @@ function pTerm(){const LG=S.scans.filter(x=>x.u===me()&&x.mode!=='login').slice(
  if(t.mode==='car')ctx=x.co?ms('info',`Cargando la expedición en preparación para <b>${esc(coN(x.co))}</b>${x.tr?` con ${esc(coN(x.tr))}`:''}: <b>${(x.pal||[]).length} palets</b>.`,`<a class="btn pri" href="#nueva-expedicion">Revisar y confirmar</a>`):ms('warn','Primero indica el destinatario en <b>Expediciones → Nueva expedición</b>; después escanea aquí los palets que suben al camión.',`<a class=btn href="#nueva-expedicion">Preparar expedición</a>`);
  return head('','Terminal de escaneo','Pantalla para el carretillero: elige la tarea y todo se hace escaneando etiquetas. Funciona con lector de mano o con la cámara del móvil.')+
  `<div class=pc><div class=term><div class=tmodes data-tour=tmodes>${TMODES.map(([k,n,i])=>`<button class="${t.mode===k?'on':''}" data-act=tmode data-k=${k}>${ic(i)}<span>${n}</span></button>`).join('')}</div>
- ${t.mode==='tar'&&!k?`<section class=panel><header><h2>Tareas pendientes (${tkOpen().length})</h2></header><div class=bd>${t.res?ms(t.res[0],t.res[1]):''}${tkList()}</div></section>`:`<section class=panel data-tour=tscan><div class=bd style="display:grid;gap:14px">${top}${k?`<div class=tdots>${[0,1].map(i=>`<span class="${i<=t.step?'on':''}">${i+1}</span>`).join('')}</div>`:''}${!k&&pr.length>1?`<div class=tdots>${pr.map((_,i)=>`<span class="${i<=t.step?'on':''}">${i+1}</span>`).join('')}</div>`:''}<p class=tprompt>${k?tkPrompt(k,t.step):pr[Math.min(t.step,pr.length-1)]}</p>
- <div class=tin><input id=tin autocomplete=off autocapitalize=characters spellcheck=false placeholder="Esperando lectura…" aria-label="Código escaneado">${photoBtn('#tin')}<button class="btn pri" data-act=tgo>OK</button></div>${S.cfg.sim&&tkSim()?`<button class="btn ghost sim" data-act=tsim>${ic('scan')}Simular lectura (demo)</button>`:''}
+ ${t.mode==='tar'&&!k?`<section class=panel><header><h2>Tareas pendientes (${tkOpen().length})</h2></header><div class=bd style="display:grid;gap:12px">${camBig()}<div class=tin><input id=tin autocomplete=off autocapitalize=characters spellcheck=false placeholder="O escanea con el lector…" aria-label="Código escaneado"><button class="btn pri" data-act=tgo>OK</button></div><p class="sm mute" style="margin:0">Escanea el hueco o el palet de una tarea y se abre sola, o elige una de la lista.</p>${t.res?ms(t.res[0],t.res[1]):''}${tkList()}</div></section>`:`<section class=panel data-tour=tscan><div class=bd style="display:grid;gap:14px">${top}${k?`<div class=tdots>${[0,1].map(i=>`<span class="${i<=t.step?'on':''}">${i+1}</span>`).join('')}</div>`:''}${!k&&pr.length>1?`<div class=tdots>${pr.map((_,i)=>`<span class="${i<=t.step?'on':''}">${i+1}</span>`).join('')}</div>`:''}<p class=tprompt>${k?tkPrompt(k,t.step):pr[Math.min(t.step,pr.length-1)]}</p>
+ ${camBig()}<div class=tin><input id=tin autocomplete=off autocapitalize=characters spellcheck=false placeholder="Esperando lectura…" aria-label="Código escaneado"><button class="btn pri" data-act=tgo>OK</button></div>${S.cfg.sim&&tkSim()?`<button class="btn ghost sim" data-act=tsim>${ic('scan')}Simular lectura (demo)</button>`:''}
  ${t.res?ms(t.res[0],t.res[1]):''}${ctx}${t.step&&!k?`<button class="btn ghost" data-act=treset>${ic('back')}Empezar de nuevo</button>`:''}</div></section>`}
  <section class=panel><header><h2>Mis últimas lecturas</h2></header><div class=bd>${LG.length?`<ul class=tl>${LG.slice().reverse().map(l=>`<li><span>${new Date(l.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><div><span class="st s-${l.ok?'ok':'lost'}"><i></i>${l.ok?'Correcto':'Error'}</span> ${esc(l.m)}</div></li>`).join('')}</ul>`:'<p class=mute>Aún no hay lecturas en este turno.</p>'}</div></section></div></div>`}
 function tLog(ok,m){const t=tState();t.res=[ok?'ok':'err',esc(m)];t.log.push({t:now(),ok,m});S.scans.push({t:now(),u:me(),ok:ok?1:0,m,mode:t.mode});if(S.scans.length>800)S.scans.shift();if(t.log.length>12)t.log.shift();beep(ok)}
 function tScan(raw){const t=tState();if(raw==='#VACIO'){if(t.mode==='tar')tkEmpty();else scanClick('tempty',{dataset:{}});save();render();return}const c=classify(raw);if(c.t==='none')return;
- if(t.mode==='tar'){if(t.task)tkScan(c);else tLog(0,'Elige primero una tarea de la lista');save();render();setTimeout(()=>$('#tin')?.focus(),30);return}
+ if(t.mode==='tar'){if(t.task)tkScan(c);else{const op=tkOpen(),k=c.t==='loc'?op.find(x=>(x.ty==='ver'||x.ty==='rev')&&x.loc===c.l):c.t==='pal'?op.find(x=>x.ty==='mov'&&x.pid===c.p.id):null;if(k){t.task=k.id;t.step=0;t.res=null;tkScan(c)}else if(c.t==='loc'){const p=occ().get(c.l);tLog(1,`${c.l} leído: ${p?`palet ${sh(p.id)} · ${prod(p.sku).n}`:'hueco libre'}. No hay ninguna tarea en este hueco; elige una de la lista.`)}else if(c.t==='pal')tLog(1,`Palet ${sh(c.p.id)} leído: ${prod(c.p.sku).n} en ${c.p.loc||'fuera del almacén'}. No tiene ninguna tarea pendiente.`);else tLog(0,c.e||'Código no reconocido')}save();render();setTimeout(()=>$('#tin')?.focus(),30);return}
  if(t.mode==='con'){if(c.t==='pal'){tLog(1,`Palet ${sh(c.p.id)}: ${prod(c.p.sku).n} en ${c.p.loc||'fuera del almacén'} (${STL[stKey(c.p)]})`);save();location.hash='palet-'+c.p.id;return}
   if(c.t==='loc'){const p=occ().get(c.l);tLog(1,`${c.l}: ${p?`${sh(p.id)} · ${prod(p.sku).n}`:'hueco libre'}`)}else if(c.t==='asset'){tLog(1,`${shG(c.a.id)}: ${AST[c.a.st]}${c.a.co?' en '+coN(c.a.co):''}`);save();render();dAsset(c.a.id);return}else tLog(0,c.e)}
  else if(t.mode==='mov'){
@@ -2249,7 +2280,7 @@ S=load()||seed();{const d=S.saved?Date.now()-S.saved:0;if(d>6e5){const sh=o=>{if
 addEventListener('hashchange',()=>{dclose();render()});
 render();
 
-window.PT={S:()=>S,tkOpen,live};
+window.PT={S:()=>S,tkOpen,live,decodeFile,barcodeB};
 }
 
 </script></body></html>
