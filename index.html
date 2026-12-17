@@ -939,13 +939,13 @@ function pInicio(){const L=live(),lost=L.filter(p=>p.st==='lost'),risk=lost.redu
  const owe=S.co.filter(c=>c.t==='tra'||c.t==='cli').map(c=>[c,bal(c.id)]).filter(x=>x[1]>0),oweN=owe.reduce((s,x)=>s+x[1],0);
  const h=new Date().getHours(),greet=h<6||h>=21?'Buenas noches':h<14?'Buenos días':'Buenas tardes';
  TILES=[
-  {t:'Valor en riesgo',v:eur(risk),s:`${lost.length} palet${lost.length===1?'':'s'} sin localizar`,c:risk?'neg':'pos',go:()=>{S.ui.fi={st:'abierta',pr:''};location.hash='incidencias'}},
-  {t:'Palets en almacén',v:num(L.length),s:`${eur(tot)} en stock`,go:()=>{S.ui.fp={st:'live'};location.hash='palets'}},
+  {t:'Mercancía en riesgo',v:eur(risk),s:`Lo que llevan ${lost.length} palet${lost.length===1?'':'s'} sin localizar`,c:risk?'neg':'pos',go:()=>{S.ui.fi={st:'abierta',pr:''};location.hash='incidencias'}},
+  {t:'Palets en almacén',v:num(L.length),s:`${eur(tot)} de mercancía encima`,go:()=>{S.ui.fp={st:'live'};location.hash='palets'}},
   {t:'Ocupación de rack',v:pc(rack.length/RACK.length*100,0),s:`${rack.length} de ${RACK.length} ubicaciones`,go:()=>{location.hash='plano'}},
   {t:'Exactitud de inventario',v:pc(ira),s:'Objetivo ≥ 99,5 %',c:ira>=99.5?'pos':'cri',go:()=>{location.hash='inventario'}},
-  {t:'Sin verificar > 7 días',v:num(stl.length),s:`${eur(sv)} sin verificar`,c:stl.length?'cri':'pos',go:()=>{S.ui.fp={st:'stale'};location.hash='palets'}},
+  {t:'Sin verificar > 7 días',v:num(stl.length),s:`${eur(sv)} de mercancía sin verificar`,c:stl.length?'cri':'pos',go:()=>{S.ui.fp={st:'stale'};location.hash='palets'}},
   {t:'Pendientes de ubicar',v:num(pend.length),s:'En playa de recepción',c:pend.length?'inf':'pos',go:()=>{S.ui.mt='ubi';location.hash='movimientos'}},
-  {t:'Palets EUR a recuperar',v:num(oweN),s:`${owe.length} empresa${owe.length===1?'':'s'} nos deben vacíos`,c:oweN?'cri':'pos',go:()=>{location.hash='cuenta'}},
+  {t:'Palets EUR por recuperar',v:num(oweN),s:`${eur(oweN*pmp('EUR'))} en palets que no han vuelto`,c:oweN?'cri':'pos',go:()=>{location.hash='cuenta'}},
   {t:'Recuentos vencidos',v:num(due.length),s:due.length?due.map(u=>u.replace('-I',' impar').replace('-D',' par')).slice(0,3).join(', '):'Plan al día',c:due.length?'cri':'pos',go:()=>{location.hash='inventario'}}];
  const tasks=[];
  S.inc.filter(i=>i.state==='abierta').sort((a,b)=>b.val-a.val).forEach(i=>tasks.push(['var(--neg)',`Localizar palet ${sh(i.pid)} · ${esc(prod(i.sku).n)}`,`${eur(i.val)} · registrado en ${i.loc} · abierta ${ago(i.opened).toLowerCase()}`,`<a class="btn" href="#inc-${i.id.slice(4)}">Buscar</a>`]));
@@ -1255,7 +1255,7 @@ function pAcerca(){return head('','Cómo funciona el sistema','Flujo operativo, 
  <div><h3>Expedición FEFO</h3><p>Al pedir palets por producto, el sistema elige primero los que caducan antes; si se escanea otro, avisa.</p></div>
  <div><h3>Inventario cíclico</h3><p>Cada rack se cuenta cada 30 días. IRA = huecos coincidentes / huecos contados; objetivo ≥ 99,5 %.</p></div></div></section>
  <section class=panel><header><h2>Indicadores</h2></header><div class=tw><table class=stack><thead><tr><th>Indicador</th><th>Definición</th><th>Objetivo</th></tr></thead><tbody>
- <tr><td><b>Valor en riesgo</b></td><td>Suma del valor de los palets con incidencia abierta</td><td>0 €</td></tr><tr><td><b>Exactitud de inventario (IRA)</b></td><td>Huecos que coinciden / huecos contados en el último recuento de cada rack</td><td>≥ 99,5 %</td></tr>
+ <tr><td><b>Valor en riesgo</b></td><td>Valor de la mercancía que llevan los palets con incidencia abierta</td><td>0 €</td></tr><tr><td><b>Exactitud de inventario (IRA)</b></td><td>Huecos que coinciden / huecos contados en el último recuento de cada rack</td><td>≥ 99,5 %</td></tr>
  <tr><td><b>Tiempo medio de localización</b></td><td>Horas entre apertura y resolución de incidencias</td><td>&lt; 4 h</td></tr><tr><td><b>Palets EUR a recuperar</b></td><td>Palets EUR entregados con mercancía y no devueltos vacíos</td><td>&lt; 5 por empresa</td></tr><tr><td><b>Palets sin verificar &gt; 7 días</b></td><td>Palets cuya ubicación nadie ha verificado en una semana</td><td>&lt; 5 % del stock</td></tr></tbody></table></div></section>
  <section class=panel><header><h2>Datos de demostración</h2></header><div class=bd style="display:grid;gap:12px"><p class=mute>Almacén MAD-01 ficticio con las ${RACK.length} ubicaciones de vuestro plano, 14 referencias, 19 empresas inventadas y unos 600 palets con historial. Los cambios se guardan en este navegador.</p><div><button class=btn data-act=dreset>${ic('reset')}Restablecer datos de demostración</button></div></div></section></div>`}
 function notFound(t,s,h,lbl){return head(bcA(h,lbl),t,s)+`<div class=pc><div><a class=btn href="#${h}">${ic('back')}Volver a ${lbl}</a></div></div>`}
